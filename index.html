@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Inventario del aventurero</title><meta name="description" content="Inventario en cuadrícula para D&D 5.5e: mochila, equipo, cinturón, catálogo y notas."><meta name="theme-color" content="#45301f">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Inventario del aventurero</title><meta name="description" content="Inventario en cuadrícula para D&D 5.5e: mochila, equipo, cinturón, catálogo y notas."><meta name="theme-color" content="#45301f"><link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox=%220%200%20100%20100%22%20aria-hidden=%22true%22%20fill=%22%236b3f14%22%3E%3Cdefs%3E%3Cmask%20id=%22bm%22%3E%3Crect%20width=%22100%22%20height=%22100%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M22%2048H78%22%20stroke=%22%23000%22%20stroke-width=%224%22/%3E%3Cellipse%20cx=%2250%22%20cy=%2252%22%20rx=%227.5%22%20ry=%2210.5%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%224.5%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath%20d=%22M37%2024v-6a13%2013%200%200%201%2026%200v6%22%20fill=%22none%22%20stroke=%22%236b3f14%22%20stroke-width=%226%22%20stroke-linecap=%22round%22/%3E%3Cg%20mask=%22url%28%23bm%29%22%3E%3Crect%20x=%2222%22%20y=%2222%22%20width=%2256%22%20height=%2268%22%20rx=%2220%22/%3E%3Crect%20x=%226%22%20y=%2252%22%20width=%2213%22%20height=%2236%22%20rx=%226.5%22/%3E%3Crect%20x=%2281%22%20y=%2252%22%20width=%2213%22%20height=%2236%22%20rx=%226.5%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#d2b794;--pn:#e8d6b8;--tx:#2f1f10;--ac:#6b3f14;--ln:#9a7550;--ok:#2f8a55;--no:#b5402f;--bt:#dcc4a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1e15;--pn:#3d2b1d;--tx:#f1e1c9;--ac:#e1a95a;--ln:#6e4d33;--bt:#4f3626;color-scheme:dark}}
@@ -45,73 +45,591 @@ aside,section{border-width:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 #ng{columns:240px;column-gap:12px;margin-top:10px}.nc{break-inside:avoid;margin-bottom:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;cursor:pointer}.nc.pn{border-color:var(--ac)}.nc b{display:block;margin-bottom:4px}.nc p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:hidden}.nc small{opacity:.7}
 #d6{width:min(94vw,560px)}#d6 textarea{min-height:200px;margin-top:8px}.sw{width:26px;height:26px;border-radius:50%;padding:0;margin:0 4px 0 0}
 ::placeholder{color:var(--tx);opacity:.7}
+.vr{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--ln)}.ms{outline:3px dashed var(--ac);outline-offset:1px}
+#tip{position:fixed;z-index:80;max-width:270px;padding:8px 10px;background:var(--pn);border:2px solid var(--ac);border-radius:8px;pointer-events:none;font-size:13px}#tip b,#tip small{display:block}
+#cc{display:grid;grid-template-columns:1fr 1fr;gap:6px}#cc input{width:100%;height:34px;padding:2px}.tc button,.tc input,.tc select{min-height:44px}.tc .slot{width:104px;height:104px}
+.tg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.tg span{font-size:11px;padding:1px 7px;border:1px solid var(--ln);border-radius:10px}.tg .lk{cursor:pointer;border-color:var(--ac)}.nl label{cursor:pointer}#d6 select,#d6 #eg{margin-top:6px}#d6 #el{margin-bottom:16px}#ec{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+#pkl button{display:block;width:100%;text-align:left;margin:6px 0}#sl{width:100%;height:80px;font:12px monospace}#qr svg,#q3 svg{width:min(100%,280px);height:auto;background:#fff;margin-top:8px}
+.vol{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.vol button{min-width:44px;font-size:18px}.vol output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+#sv{flex:1;-webkit-appearance:none;appearance:none;height:12px;padding:0;border-radius:8px;border:1px solid var(--ln);background:linear-gradient(90deg,var(--ac) var(--p,50%),var(--bt) var(--p,50%))}
+#sv::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--tx);border:3px solid var(--ac);cursor:pointer}#sv::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--tx);border:3px solid var(--ac);cursor:pointer}
+.it em{position:absolute;left:2px;bottom:1px;font-size:10px;font-style:normal;background:rgba(0,0,0,.6);border-radius:4px;padding:0 3px}
+.cr{position:relative}.fv{position:absolute;top:2px;right:4px;padding:0 5px;border:0;background:none;font-size:17px;color:var(--ac)}.cd{padding-right:22px}
 </style></head><body>
-<header><h1>🎒 Inventario</h1><button data-a="tab0" id="t0">Mochila</button><button data-a="tab1" id="t1">Equipo</button><button data-a="tab2" id="t2">Notas</button><span class="sp"></span><button data-a="snd" id="bs" title="Sonido">🔊</button><button data-a="th" title="Tema">◐</button><button data-a="set">⌨ Atajos</button><button data-a="cus">＋ Objeto nuevo</button><button data-a="dat">⇄ Datos</button></header>
+<header><h1><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" fill="currentColor"><defs><mask id="bm"><rect width="100" height="100" fill="#fff"/><path d="M22 48H78" stroke="#000" stroke-width="4"/><ellipse cx="50" cy="52" rx="7.5" ry="10.5" fill="none" stroke="#000" stroke-width="4.5"/></mask></defs><path d="M37 24v-6a13 13 0 0 1 26 0v6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><g mask="url(#bm)"><rect x="22" y="22" width="56" height="68" rx="20"/><rect x="6" y="52" width="13" height="36" rx="6.5"/><rect x="81" y="52" width="13" height="36" rx="6.5"/></g></svg> Inventario</h1><button data-a="tab0" id="t0">Mochila</button><button data-a="tab1" id="t1">Equipo</button><button data-a="tab2" id="t2">Notas</button><span class="sp"></span><button data-a="un" title="Deshacer (Ctrl+Z)" aria-label="Deshacer">↶</button><button data-a="re" title="Rehacer (Ctrl+Y)" aria-label="Rehacer">↷</button><button data-a="pks">📦 Paquetes</button><button data-a="shr">🔗 Compartir</button><button data-a="snd" id="bs" title="Sonido">🔊</button><button data-a="th" title="Tema">◐</button><button data-a="set">⚙ Ajustes</button><button data-a="cus">＋ Objeto nuevo</button><button data-a="dat">⇄ Datos</button></header>
 <main id="s0"><section><div class="bar"><button data-a="pk" id="pk"></button><b id="pw"></b><div id="coins"><label>pc<br><input class="cn" type="number" min="0"></label><label>pp<br><input class="cn" type="number" min="0"></label><label>po<br><input class="cn" type="number" min="0"></label><label>ppt<br><input class="cn" type="number" min="0"></label><span id="tv"></span></div></div>
 <div class="bar"><input id="q" type="search" placeholder="Resaltar en la mochila (tecla /)"><div id="sb"></div></div>
-<div id="gw" tabindex="0" role="region" aria-label="Cuadrícula de la mochila"><div id="grid"></div></div><p class="hint">Arrastra para mover o desde el catálogo para añadir · Clic derecho en una pila: tomar la mitad (clic izq. coloca todo, clic der. coloca uno) · Doble clic: juntar pilas · Mayús + clic: enviar al cinturón · Soltar fuera de la cuadrícula: eliminar · Esc: devolver a la mochila.</p></section>
-<aside id="ca"><h2>Catálogo</h2><div class="bar"><input id="cq" type="search" placeholder="Buscar en el catálogo"><select id="so" aria-label="Ordenar"><option value="n">Nombre</option><option value="t">Tamaño</option><option value="v">Valor</option><option value="p">Peso</option></select></div><div id="cl" tabindex="0" role="region" aria-label="Catálogo de objetos"></div></aside></main>
+<div id="gw" tabindex="0" role="region" aria-label="Cuadrícula de la mochila"><div id="grid"></div></div><p class="hint">Arrastra para mover o desde el catálogo para añadir · Clic derecho en una pila: tomar la mitad (clic izq. coloca todo, clic der. coloca uno) · Doble clic: juntar pilas · Mayús + clic: enviar al cinturón · Soltar fuera de la cuadrícula: eliminar · Esc: devolver a la mochila. Teclado: Tab para elegir un objeto, flechas para moverlo, R gira a la derecha/abajo y Mayús+R a la izquierda/arriba, Supr para eliminarlo. Ctrl+clic selecciona varios. Ctrl+Z / Ctrl+Y deshacen y rehacen. Con varios objetos seleccionados puedes arrastrarlos en grupo. Suelta un objeto sobre un contenedor para guardarlo; clic derecho en el contenedor saca el último objeto.</p><details open id="vp"><summary>Valor de la mochila</summary><div id="vv"></div></details></section>
+<aside id="ca"><h2>Catálogo</h2><div class="bar"><input id="cq" type="search" placeholder="Buscar en el catálogo"><select id="so" aria-label="Ordenar"><option value="n">Nombre</option><option value="t">Tamaño</option><option value="v">Valor</option><option value="p">Peso</option><option value="c">Categoría</option></select></div><div class="bar"><select id="cf" aria-label="Categoría"><option value="*">Todas las categorías</option></select><label><input type="checkbox" id="fo"> ★ Solo favoritos</label></div><div id="cl" tabindex="0" role="region" aria-label="Catálogo de objetos"></div></aside></main>
 <main id="s1" hidden><section><h2>Equipo</h2><div id="eq"></div><p id="ew" class="hint"></p></section><section><h2>Cinturón</h2><div id="bt"></div><p class="hint">Toca una ranura para elegir un objeto de tu mochila.</p></section></main>
-<main id="s2" hidden><section style="flex:1 1 100%"><div id="nc0"><input id="n1" placeholder="Título (opcional)"><textarea id="n2" rows="2" placeholder="Escribe una nota…"></textarea><button data-a="nadd">Guardar nota</button></div><div class="bar"><input id="nq" type="search" placeholder="Buscar en las notas"><button data-a="nnew">＋ Nota con editor</button></div><div id="ng"></div></section></main><div id="toast" role="status"></div>
-<dialog id="d6"><input id="et" placeholder="Título"><textarea id="ex" placeholder="Escribe aquí…"></textarea><div id="ec"></div><p><button data-a="npin">📌 Fijar</button> <button data-a="ndel">🗑 Eliminar</button> <button data-a="cl">Cerrar</button></p></dialog>
-<dialog id="d1"><h2>Atajos de teclado</h2><div id="kl"></div><p><button data-a="kreset">Restablecer</button> <button data-a="cl">Cerrar</button></p></dialog>
-<dialog id="d2"><h2>Objeto nuevo</h2><p class="hint">Los campos con * son obligatorios; el resto es opcional.</p><label>Nombre *<input id="cn" type="text"></label><label>Categoría *<select id="cc"><option value="arma">Arma</option><option value="armadura">Armadura</option><option value="escudo">Escudo</option><option value="consumible">Consumible</option><option value="herramienta">Herramienta</option><option value="municion">Munición</option><option value="tesoro">Tesoro</option><option value="equipo" selected>Equipo de aventurero</option><option value="otro">Otro</option></select></label><label>Ancho (celdas) *<input id="cw" type="number" min="1" value="1"></label><label>Alto (celdas) *<input id="ch" type="number" min="1" value="1"></label><label>Máx. por pila, 0 = no apilable (opcional)<input id="cs" type="number" min="0" value="0"></label><label>Valor en po (opcional)<input id="cv" type="number" min="0" step="any" value="0"></label><label>Peso en kg (opcional)<input id="ck" type="number" min="0" step="any" value="0"></label><label>Descripción (opcional)<input id="cx" type="text"></label><label>Daño, ej. 1d8 (opcional)<input id="cm" type="text"></label><label>Tipo de daño (opcional)<input id="ct" type="text"></label><label>Coste de uso (opcional)<input id="cu" type="text"></label><p><button data-a="cadd">Crear objeto</button> <button data-a="cl">Cerrar</button></p></dialog>
-<dialog id="d3"><h2>Datos</h2><p>Copia o pega aquí el personaje, o un catálogo de objetos (el mismo formato de items.js).</p><textarea id="dt"></textarea><p><button data-a="copy">Exportar personaje</button> <button data-a="load">Cargar personaje</button> <button data-a="imp">Importar catálogo</button> <button data-a="cl">Cerrar</button></p></dialog>
+<main id="s2" hidden><section style="flex:1 1 100%"><div id="nc0"><input id="n1" placeholder="Título (opcional)"><textarea id="n2" rows="2" placeholder="Escribe una nota…"></textarea><button data-a="nadd">Guardar nota</button></div><div class="bar"><input id="nq" type="search" placeholder="Buscar en las notas"><button data-a="nnew">＋ Nota con editor</button></div><div id="ng"></div></section></main><div id="tip" role="tooltip" hidden></div><div id="toast" role="status"></div><dialog id="d7"><h2>Paquetes de equipo</h2><div id="pkl"></div><p class="hint">Los objetos se añaden sueltos. La mochila no se incluye porque ya la elegiste arriba.</p><p><button data-a="cl">Cerrar</button></p></dialog><dialog id="d8"><h2>Compartir inventario</h2><p id="sm" class="hint"></p><textarea id="sl" readonly></textarea><div id="qr"></div><p><button data-a="scp">Copiar enlace</button> <button data-a="sqr">Mostrar QR</button> <button data-a="cl">Cerrar</button></p></dialog><dialog id="dq"><h2>Escanear código QR</h2><video id="qv" playsinline muted style="width:100%;border-radius:8px"></video><p class="hint">Apunta la cámara al código QR.</p><p><button data-a="qx">Cancelar</button></p></dialog>
+<dialog id="d10"><h2 id="t10"></h2><div id="cl2"></div><p><button data-a="cl">Cerrar</button></p></dialog>
+<dialog id="d9"><h2>Inventario compartido</h2><p>Este enlace trae un inventario. Si lo cargas, reemplaza el actual (puedes deshacerlo con Ctrl+Z).</p><p><button data-a="shl">Cargar</button> <button data-a="cl">Ignorar</button></p></dialog>
+<dialog id="d6"><input id="et" placeholder="Título"><textarea id="ex" placeholder="Escribe aquí…"></textarea><input id="eg" placeholder="Etiquetas separadas por coma"><select id="el" aria-label="Vincular objeto"></select><div id="ec"></div><p><button data-a="ncl">☑ Añadir tarea</button> <button data-a="nul">Quitar vínculos</button> <button data-a="npin">📌 Fijar</button> <button data-a="ndel">🗑 Eliminar</button> <button data-a="cl">Cerrar</button></p></dialog>
+<dialog id="d1"><h2>Ajustes</h2><label>Tema<select id="st"><option value="oscuro">Más oscuro</option><option value="madera">Madera (por defecto)</option><option value="claro">Más claro</option></select></label><div id="cc"><label>Fondo<input type="color" id="c1"></label><label>Paneles<input type="color" id="c2"></label><label>Texto<input type="color" id="c3"></label><label>Acento<input type="color" id="c4"></label></div><p><button data-a="crs">Restablecer colores</button></p><label>Idioma<select id="sg"><option value="es">Español</option><option value="en">English</option><option value="x">Personalizado</option></select></label><div class="hint">Volumen de los sonidos</div><div class="vol"><button data-a="snd" id="bs2" aria-label="Silenciar">🔊</button><input type="range" id="sv" min="0" max="100" step="5" aria-label="Volumen de los sonidos"><output id="so2">50%</output></div><label><input type="checkbox" id="sc"> Contenedores (bolsas con espacio interior)</label><label><input type="checkbox" id="sk"> Modo táctil (botones y celdas más grandes)</label><h3>Atajos de teclado</h3><div id="kl"></div><p><button data-a="kreset">Restablecer</button> <button data-a="cl">Cerrar</button></p></dialog>
+<dialog id="d2"><h2>Objeto nuevo</h2><p class="hint">Los campos con * son obligatorios; el resto es opcional.</p><label>Nombre *<input id="cn" type="text"></label><label>Categoría *<select id="cc"><option value="arma">Arma</option><option value="armadura">Armadura</option><option value="escudo">Escudo</option><option value="consumible">Consumible</option><option value="herramienta">Herramienta</option><option value="municion">Munición</option><option value="tesoro">Tesoro</option><option value="equipo" selected>Equipo de aventurero</option><option value="otro">Otro</option></select></label><label>Ancho (celdas) *<input id="cw" type="number" min="1" value="1"></label><label>Alto (celdas) *<input id="ch" type="number" min="1" value="1"></label><label>Máx. por pila, 0 = no apilable (opcional)<input id="cs" type="number" min="0" value="0"></label><label>Valor en po (opcional)<input id="cv" type="number" min="0" step="any" value="0"></label><label>Peso en kg (opcional)<input id="ck" type="number" min="0" step="any" value="0"></label><label>Descripción (opcional)<input id="cx" type="text"></label><label>Daño, ej. 1d8 (opcional)<input id="cm" type="text"></label><label>Tipo de daño (opcional)<input id="ct" type="text"></label><label>Coste de uso (opcional)<input id="cu" type="text"></label><label>Capacidad como contenedor, en celdas (opcional)<input id="cp" type="number" min="0" value="0"></label><p><button data-a="cadd">Crear objeto</button> <button data-a="cl">Cerrar</button></p></dialog>
+<dialog id="d3"><h2>Datos</h2><p>Copia o pega aquí el personaje, o un catálogo de objetos (el mismo formato de items.js). También puedes importar un catálogo leyendo un código QR.</p><textarea id="dt"></textarea><p><button data-a="copy">Exportar personaje</button> <button data-a="load">Cargar personaje</button> <button data-a="imp">Importar catálogo</button> <button data-a="cam">📷 Leer QR con la cámara</button> <button data-a="qimg">🖼 Leer QR desde una imagen</button> <button data-a="qrc">QR de mis objetos</button> <button data-a="lexp">Exportar plantilla de idioma</button> <button data-a="limp">Importar idioma</button><input type="file" id="qi" accept="image/*" hidden><div id="q3"></div> <button data-a="cl">Cerrar</button></p></dialog>
 <dialog id="d4"><h2 id="pt"></h2><div id="pb" style="overflow:auto"></div><p><button data-a="pe">Vaciar ranura</button> <button data-a="cl">Cerrar</button></p></dialog>
 <dialog id="d5"><h2>Elegir mochila</h2><div id="pl"></div><p><button data-a="cl">Cerrar</button></p></dialog>
 <script>
 const $=s=>document.querySelector(s),E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const N=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const PK=[["Ligera",11,10,3,8],["Pequeña",14,10,4,10],["Mediana",14,12,5,12],["Grande",15,14,6,15],["Extra grande",20,13,7,18]];
-const BASE="daga|Daga|1|1|0|2|0.5;espada_corta|Espada corta|1|2|0|10|1;espada_larga|Espada larga|1|3|0|15|1.5;espadon|Espadón|2|4|0|50|3;hacha_mano|Hacha de mano|1|2|0|5|1;lanza|Lanza|1|4|0|1|1.5;baston|Bastón|1|4|0|0.2|2;arco_corto|Arco corto|2|4|0|25|1;arco_largo|Arco largo|2|6|0|50|1;ballesta_ligera|Ballesta ligera|3|2|0|25|2.5;mosquete|Mosquete|1|10|0|500|5;escudo|Escudo|2|2|0|10|3;armadura_cuero|Armadura de cuero|3|3|0|10|5;coraza|Coraza|3|3|0|400|10;cota_malla|Cota de malla|4|4|0|75|27.5;armadura_placas|Armadura de placas|4|4|0|1500|32.5;flecha|Flecha|1|2|20|0.05|0.025;virote|Virote|1|2|20|0.05|0.0375;pocion_curacion|Poción de curación|1|1|3|50|0.25;racion|Ración|1|1|5|0.5|1;antorcha|Antorcha|1|2|5|0.01|0.5;aceite|Aceite|1|1|3|0.1|0.5;agua_bendita|Agua bendita|1|1|3|25|0.5;cuerda|Cuerda (15 m)|2|2|0|1|2.5;petate|Petate|2|3|0|1|3.5;tienda|Tienda|2|3|0|2|10;yesquero|Yesquero|1|1|0|0.5|0.5;cantimplora|Cantimplora|1|2|0|0.2|2.5;palanqueta|Palanqueta|1|3|0|2|2.5;pala|Pala|1|3|0|2|2.5;herramientas_ladron|Herramientas de ladrón|1|2|0|25|0.5;utiles_sanador|Útiles de sanador|2|2|0|5|1.5;libro|Libro|2|2|0|25|2.5;linterna_sorda|Linterna sorda|1|2|0|5|1;abrojos|Abrojos|1|1|0|1|1;red|Red|2|2|0|1|1.5;catalejo|Catalejo|1|2|0|1000|0.5;saquito_componentes|Saquito de componentes|1|2|0|25|1;laud|Laúd|2|3|0|35|1;cofre|Cofre|3|3|0|5|12.5;barril|Barril|4|4|0|2|35;mapa|Mapa|1|1|0|1|0".split(";").map(r=>{const[a,n,w,h,s,v,k]=r.split("|");return{id:a,nombre:n,categoria:"objeto",tamano:{ancho:+w,alto:+h},apilable:+s>0,...(+s>0?{max_pila:+s}:{}),valor_po:+v,peso_original_kg:+k}});
+const BASE=[{"id":"baston","nombre":"Bastón","categoria":"arma","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":0.2,"peso_original_kg":2},{"id":"daga","nombre":"Daga","categoria":"arma","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":2,"peso_original_kg":0.5},{"id":"garrote","nombre":"Garrote","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":0.1,"peso_original_kg":1},{"id":"garrote_grande","nombre":"Garrote Grande","categoria":"arma","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":0.2,"peso_original_kg":5},{"id":"hacha_mano","nombre":"Hacha de Mano","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1},{"id":"hoz","nombre":"Hoz","categoria":"arma","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":1},{"id":"jabalina","nombre":"Jabalina","categoria":"arma","tamano":{"ancho":1,"alto":5},"apilable":false,"valor_po":0.5,"peso_original_kg":1},{"id":"lanza","nombre":"Lanza","categoria":"arma","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":1,"peso_original_kg":1.5},{"id":"martillo_ligero","nombre":"Martillo Ligero","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":1},{"id":"maza","nombre":"Maza","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":2},{"id":"arco_corto","nombre":"Arco Corto","categoria":"arma","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":25,"peso_original_kg":1},{"id":"ballesta_ligera","nombre":"Ballesta Ligera","categoria":"arma","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":2.5},{"id":"dardo","nombre":"Dardo","categoria":"arma","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":16,"valor_po":0.05,"peso_original_kg":0.125},{"id":"honda","nombre":"Honda","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":0.1,"peso_original_kg":0},{"id":"alabarda","nombre":"Alabarda","categoria":"arma","tamano":{"ancho":2,"alto":5},"apilable":false,"valor_po":20,"peso_original_kg":3},{"id":"cimitarra","nombre":"Cimitarra","categoria":"arma","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":1.5},{"id":"espada_corta","nombre":"Espada Corta","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":1},{"id":"espada_larga","nombre":"Espada Larga","categoria":"arma","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":15,"peso_original_kg":1.5},{"id":"espadon","nombre":"Espadón","categoria":"arma","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":50,"peso_original_kg":3},{"id":"estoque","nombre":"Estoque","categoria":"arma","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":25,"peso_original_kg":1},{"id":"guja","nombre":"Guja","categoria":"arma","tamano":{"ancho":1,"alto":5},"apilable":false,"valor_po":20,"peso_original_kg":3},{"id":"hacha_dos_manos","nombre":"Hacha a Dos Manos","categoria":"arma","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":30,"peso_original_kg":3.5},{"id":"hacha_guerra","nombre":"Hacha de Guerra","categoria":"arma","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":2},{"id":"lanza_caballeria","nombre":"Lanza de Caballería","categoria":"arma","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":10,"peso_original_kg":3},{"id":"latigo","nombre":"Látigo","categoria":"arma","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":1.5},{"id":"lucero_alba","nombre":"Lucero del Alba","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":15,"peso_original_kg":2},{"id":"mangual","nombre":"Mangual","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":1},{"id":"martillo_guerra","nombre":"Martillo de Guerra","categoria":"arma","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":15,"peso_original_kg":2.5},{"id":"maza_dos_manos","nombre":"Maza de Dos Manos","categoria":"arma","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":10,"peso_original_kg":5},{"id":"pica","nombre":"Pica","categoria":"arma","tamano":{"ancho":1,"alto":6},"apilable":false,"valor_po":5,"peso_original_kg":9},{"id":"pico_guerra","nombre":"Pico de Guerra","categoria":"arma","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1},{"id":"tridente","nombre":"Tridente","categoria":"arma","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":5,"peso_original_kg":2},{"id":"arco_largo","nombre":"Arco Largo","categoria":"arma","tamano":{"ancho":2,"alto":6},"apilable":false,"valor_po":50,"peso_original_kg":1},{"id":"ballesta_mano","nombre":"Ballesta de Mano","categoria":"arma","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":75,"peso_original_kg":1.5},{"id":"ballesta_pesada","nombre":"Ballesta Pesada","categoria":"arma","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":50,"peso_original_kg":9},{"id":"cerbatana","nombre":"Cerbatana","categoria":"arma","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":10,"peso_original_kg":0.5},{"id":"mosquete","nombre":"Mosquete","categoria":"arma","tamano":{"ancho":1,"alto":10},"apilable":false,"valor_po":500,"peso_original_kg":5},{"id":"pistola","nombre":"Pistola","categoria":"arma","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":250,"peso_original_kg":1.5},{"id":"herramientas_albanil","nombre":"Herramientas de Albañil","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":10,"peso_original_kg":4},{"id":"herramientas_alfarero","nombre":"Herramientas de Alfarero","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":1.5},{"id":"herramientas_carpintero","nombre":"Herramientas de Carpintero","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":8,"peso_original_kg":3},{"id":"armadura_acolchada","nombre":"Armadura Acolchada","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":5,"peso_original_kg":4},{"id":"armadura_cuero","nombre":"Armadura de Cuero","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":10,"peso_original_kg":5},{"id":"armadura_cuero_tachonado","nombre":"Armadura de Cuero Tachonado","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":45,"peso_original_kg":6.5},{"id":"armadura_pieles","nombre":"Armadura de Pieles","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":10,"peso_original_kg":6},{"id":"camisa_malla","nombre":"Camisa de Malla","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":50,"peso_original_kg":10},{"id":"cota_escamas","nombre":"Cota de Escamas","categoria":"armadura","tamano":{"ancho":3,"alto":4},"apilable":false,"valor_po":50,"peso_original_kg":22.5},{"id":"coraza","nombre":"Coraza","categoria":"armadura","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":400,"peso_original_kg":10},{"id":"media_armadura","nombre":"Media Armadura","categoria":"armadura","tamano":{"ancho":3,"alto":4},"apilable":false,"valor_po":750,"peso_original_kg":20},{"id":"cota_guarnecida","nombre":"Cota Guarnecida","categoria":"armadura","tamano":{"ancho":3,"alto":4},"apilable":false,"valor_po":30,"peso_original_kg":20},{"id":"cota_malla","nombre":"Cota de Malla","categoria":"armadura","tamano":{"ancho":4,"alto":4},"apilable":false,"valor_po":75,"peso_original_kg":27.5},{"id":"armadura_bandas","nombre":"Armadura de Bandas","categoria":"armadura","tamano":{"ancho":4,"alto":4},"apilable":false,"valor_po":200,"peso_original_kg":30},{"id":"armadura_placas","nombre":"Armadura de Placas","categoria":"armadura","tamano":{"ancho":4,"alto":4},"apilable":false,"valor_po":1500,"peso_original_kg":32.5},{"id":"escudo","nombre":"Escudo","categoria":"escudo","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":3},{"id":"flecha","nombre":"Flecha","categoria":"municion","tamano":{"ancho":1,"alto":2},"apilable":true,"max_pila":20,"valor_po":0.05,"peso_original_kg":0.025},{"id":"virote","nombre":"Virote","categoria":"municion","tamano":{"ancho":1,"alto":2},"apilable":true,"max_pila":20,"valor_po":0.05,"peso_original_kg":0.0375},{"id":"bala_arma_fuego","nombre":"Bala de Arma de Fuego","categoria":"municion","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":10,"valor_po":0.3,"peso_original_kg":0.1},{"id":"proyectil_honda","nombre":"Proyectil de Honda","categoria":"municion","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":20,"valor_po":0.002,"peso_original_kg":0.0375},{"id":"dardo_cerbatana","nombre":"Dardo de Cerbatana","categoria":"municion","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":50,"valor_po":0.02,"peso_original_kg":0.01},{"id":"suministros_alquimista","nombre":"Suministros de Alquimista","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":50,"peso_original_kg":4},{"id":"suministros_cervecero","nombre":"Suministros de Cervecero","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":20,"peso_original_kg":4.5},{"id":"suministros_caligrafo","nombre":"Suministros de Calígrafo","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":2.5},{"id":"herramientas_cartografo","nombre":"Herramientas de Cartógrafo","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":15,"peso_original_kg":3},{"id":"herramientas_zapatero","nombre":"Herramientas de Zapatero","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":2.5},{"id":"utiles_cocinero","nombre":"Útiles de Cocinero","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":4},{"id":"herramientas_soplador_vidrio","nombre":"Herramientas de Soplador de Vidrio","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":30,"peso_original_kg":2.5},{"id":"herramientas_joyero","nombre":"Herramientas de Joyero","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":1},{"id":"herramientas_curtidor","nombre":"Herramientas de Curtidor","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":2.5},{"id":"suministros_pintor","nombre":"Suministros de Pintor","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":2.5},{"id":"herramientas_herrero","nombre":"Herramientas de Herrero","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":20,"peso_original_kg":4},{"id":"herramientas_manitas","nombre":"Herramientas de Manitas","categoria":"herramientas_artesano","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":50,"peso_original_kg":5},{"id":"herramientas_tejedor","nombre":"Herramientas de Tejedor","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":2.5},{"id":"herramientas_ebanista","nombre":"Herramientas de Ebanista","categoria":"herramientas_artesano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":2.5},{"id":"utiles_disfrazarse","nombre":"Útiles para Disfrazarse","categoria":"herramientas","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":1.5},{"id":"utiles_falsificar","nombre":"Útiles para Falsificar","categoria":"herramientas","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":15,"peso_original_kg":2.5},{"id":"utiles_herborista","nombre":"Útiles de Herborista","categoria":"herramientas","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1.5},{"id":"herramientas_navegante","nombre":"Herramientas de Navegante","categoria":"herramientas","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":1},{"id":"utiles_envenenador","nombre":"Útiles de Envenenador","categoria":"herramientas","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":50,"peso_original_kg":1},{"id":"herramientas_ladron","nombre":"Herramientas de Ladrón","categoria":"herramientas","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":0.5},{"id":"dados","nombre":"Dados","categoria":"juego","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.1,"peso_original_kg":0},{"id":"ajedrez_dragon","nombre":"Ajedrez Dragón","categoria":"juego","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":0},{"id":"naipes","nombre":"Naipes","categoria":"juego","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.5,"peso_original_kg":0},{"id":"apuesta_tres_dragones","nombre":"Apuesta de los Tres Dragones","categoria":"juego","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":0},{"id":"gaita","nombre":"Gaita","categoria":"instrumento","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":30,"peso_original_kg":3},{"id":"tambor","nombre":"Tambor","categoria":"instrumento","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":6,"peso_original_kg":1.5},{"id":"dulcemele","nombre":"Dulcémele","categoria":"instrumento","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":25,"peso_original_kg":5},{"id":"flauta","nombre":"Flauta","categoria":"instrumento","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":0.5},{"id":"cuerno","nombre":"Cuerno","categoria":"instrumento","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":3,"peso_original_kg":1},{"id":"laud","nombre":"Laúd","categoria":"instrumento","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":35,"peso_original_kg":1},{"id":"lira","nombre":"Lira","categoria":"instrumento","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":30,"peso_original_kg":1},{"id":"flauta_pan","nombre":"Flauta de Pan","categoria":"instrumento","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":12,"peso_original_kg":1},{"id":"chirimia","nombre":"Chirimía","categoria":"instrumento","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":0.5},{"id":"viola","nombre":"Viola","categoria":"instrumento","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":30,"peso_original_kg":0.5},{"id":"canalizador_cristal","nombre":"Cristal (Canalizador Arcano)","categoria":"canalizador_arcano","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":10,"peso_original_kg":0.5},{"id":"canalizador_orbe","nombre":"Orbe (Canalizador Arcano)","categoria":"canalizador_arcano","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":20,"peso_original_kg":1.5},{"id":"canalizador_vara","nombre":"Vara (Canalizador Arcano)","categoria":"canalizador_arcano","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":10,"peso_original_kg":1},{"id":"canalizador_baston","nombre":"Bastón (Canalizador Arcano)","categoria":"canalizador_arcano","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":5,"peso_original_kg":2},{"id":"canalizador_varita","nombre":"Varita (Canalizador Arcano)","categoria":"canalizador_arcano","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":0.5},{"id":"rama_muerdago","nombre":"Rama de Muérdago (Canalizador Druídico)","categoria":"canalizador_druidico","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":0},{"id":"baston_madera","nombre":"Bastón de Madera (Canalizador Druídico)","categoria":"canalizador_druidico","tamano":{"ancho":1,"alto":4},"apilable":false,"valor_po":5,"peso_original_kg":2},{"id":"varita_tejo","nombre":"Varita de Tejo (Canalizador Druídico)","categoria":"canalizador_druidico","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":0.5},{"id":"amuleto","nombre":"Amuleto (Símbolo Sagrado)","categoria":"simbolo_sagrado","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":5,"peso_original_kg":0.5},{"id":"emblema","nombre":"Emblema (Símbolo Sagrado)","categoria":"simbolo_sagrado","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":5,"peso_original_kg":0},{"id":"relicario","nombre":"Relicario (Símbolo Sagrado)","categoria":"simbolo_sagrado","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1},{"id":"saquito_componentes","nombre":"Saquito de Componentes","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":1},{"id":"pocion_curacion","nombre":"Poción de Curación","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":50,"peso_original_kg":0.25},{"id":"acido","nombre":"Ácido","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":25,"peso_original_kg":0.5},{"id":"fuego_alquimista","nombre":"Fuego de Alquimista","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":50,"peso_original_kg":0.5},{"id":"antitoxina","nombre":"Antitoxina","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":50,"peso_original_kg":0},{"id":"agua_bendita","nombre":"Agua Bendita","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":25,"peso_original_kg":0.5},{"id":"aceite","nombre":"Aceite","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":0.1,"peso_original_kg":0.5},{"id":"veneno_basico","nombre":"Veneno Básico","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":100,"peso_original_kg":0},{"id":"racion","nombre":"Ración (1 día)","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":5,"valor_po":0.5,"peso_original_kg":1},{"id":"antorcha","nombre":"Antorcha","categoria":"consumible","tamano":{"ancho":1,"alto":2},"apilable":true,"max_pila":5,"valor_po":0.01,"peso_original_kg":0.5},{"id":"vela","nombre":"Vela","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":10,"valor_po":0.01,"peso_original_kg":0},{"id":"perfume","nombre":"Perfume","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":5,"peso_original_kg":0},{"id":"tinta","nombre":"Tinta (frasco de 30 ml)","categoria":"consumible","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":10,"peso_original_kg":0},{"id":"bolas_metal","nombre":"Bolas de Metal (bolsa de 1.000)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":1},{"id":"barril","nombre":"Barril","categoria":"equipo_aventurero","tamano":{"ancho":4,"alto":4},"apilable":false,"valor_po":2,"peso_original_kg":35},{"id":"cesta","nombre":"Cesta","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":0.4,"peso_original_kg":1},{"id":"petate","nombre":"Petate","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":1,"peso_original_kg":3.5},{"id":"campana","nombre":"Campana","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":0},{"id":"manta","nombre":"Manta","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":0.5,"peso_original_kg":1.5},{"id":"polipasto","nombre":"Polipasto","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":2.5},{"id":"libro","nombre":"Libro","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":25,"peso_original_kg":2.5},{"id":"botella_vidrio","nombre":"Botella de Vidrio","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":1},{"id":"cubo","nombre":"Cubo","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":0.05,"peso_original_kg":1},{"id":"abrojos","nombre":"Abrojos (bolsa de 20)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":1},{"id":"estuche_virotes","nombre":"Estuche para Virotes de Ballesta","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":0.5},{"id":"estuche_mapas","nombre":"Estuche para Mapas o Pergaminos","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":0.5},{"id":"cadena","nombre":"Cadena (3 m)","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":5},{"id":"cofre","nombre":"Cofre","categoria":"equipo_aventurero","tamano":{"ancho":3,"alto":3},"apilable":false,"valor_po":5,"peso_original_kg":12.5},{"id":"ropas_calidad","nombre":"Ropas de Calidad","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":15,"peso_original_kg":3},{"id":"ropas_viaje","nombre":"Ropas de Viaje","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":2},{"id":"disfraz","nombre":"Disfraz","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":2},{"id":"palanqueta","nombre":"Palanqueta","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":2,"peso_original_kg":2.5},{"id":"frasco","nombre":"Frasco","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.02,"peso_original_kg":0.5},{"id":"garfio","nombre":"Garfio de Escalada","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":2},{"id":"utiles_sanador","nombre":"Útiles de Sanador","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1.5},{"id":"utiles_escalada","nombre":"Útiles de Escalada","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":25,"peso_original_kg":6},{"id":"cuerda","nombre":"Cuerda (15 m)","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":2.5},{"id":"trampa_caza","nombre":"Trampa de Caza","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":12.5},{"id":"pluma","nombre":"Pluma","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.02,"peso_original_kg":0},{"id":"jarro","nombre":"Jarro","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":0.02,"peso_original_kg":2},{"id":"escalera","nombre":"Escalera (3 m)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":5},"apilable":false,"valor_po":0.1,"peso_original_kg":12.5},{"id":"lampara","nombre":"Lámpara","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.5,"peso_original_kg":0.5},{"id":"linterna_ojo_buey","nombre":"Linterna de Ojo de Buey","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":10,"peso_original_kg":1},{"id":"linterna_sorda","nombre":"Linterna Sorda","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":5,"peso_original_kg":1},{"id":"cerradura","nombre":"Cerradura","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":10,"peso_original_kg":0.5},{"id":"lupa","nombre":"Lupa","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":100,"peso_original_kg":0},{"id":"esposas","nombre":"Esposas","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":3},{"id":"espejo","nombre":"Espejo","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":5,"peso_original_kg":0.25},{"id":"red","nombre":"Red","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":1.5},{"id":"papel","nombre":"Papel (una hoja)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.2,"peso_original_kg":0},{"id":"pergamino","nombre":"Pergamino (una hoja)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.1,"peso_original_kg":0},{"id":"vara","nombre":"Vara (3 m)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":5},"apilable":false,"valor_po":0.05,"peso_original_kg":3.5},{"id":"olla_hierro","nombre":"Olla de Hierro","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":2,"peso_original_kg":5},{"id":"bolsa","nombre":"Bolsa","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.5,"peso_original_kg":0.5},{"id":"aljaba","nombre":"Aljaba","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":0.5},{"id":"ariete_portatil","nombre":"Ariete Portátil","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":4},"apilable":false,"valor_po":4,"peso_original_kg":17.5},{"id":"tunica","nombre":"Túnica","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":2},"apilable":false,"valor_po":1,"peso_original_kg":2},{"id":"saco","nombre":"Saco","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.01,"peso_original_kg":0.25},{"id":"pala","nombre":"Pala","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":3},"apilable":false,"valor_po":2,"peso_original_kg":2.5},{"id":"silbato_supervivencia","nombre":"Silbato de Supervivencia","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.05,"peso_original_kg":0},{"id":"puntas_hierro","nombre":"Punta de Hierro","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":10,"valor_po":0.1,"peso_original_kg":0.25},{"id":"catalejo","nombre":"Catalejo","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":1000,"peso_original_kg":0.5},{"id":"cordel","nombre":"Cordel (3 m)","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.1,"peso_original_kg":0},{"id":"tienda","nombre":"Tienda de Campaña","categoria":"equipo_aventurero","tamano":{"ancho":2,"alto":3},"apilable":false,"valor_po":2,"peso_original_kg":10},{"id":"yesquero","nombre":"Yesquero","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":0.5,"peso_original_kg":0.5},{"id":"vial","nombre":"Vial","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":true,"max_pila":3,"valor_po":1,"peso_original_kg":0},{"id":"cantimplora","nombre":"Cantimplora","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":0.2,"peso_original_kg":2.5},{"id":"mapa","nombre":"Mapa","categoria":"equipo_aventurero","tamano":{"ancho":1,"alto":1},"apilable":false,"valor_po":1,"peso_original_kg":0},{"id":"pergamino_conjuro_truco","nombre":"Pergamino de Conjuro (Truco)","categoria":"consumible","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":30,"peso_original_kg":0},{"id":"pergamino_conjuro_nivel1","nombre":"Pergamino de Conjuro (Nivel 1)","categoria":"consumible","tamano":{"ancho":1,"alto":2},"apilable":false,"valor_po":50,"peso_original_kg":0}];
 "daga:1d4|perforante|Arrojadiza, ligera, sutil.|;espada_corta:1d6|perforante|Ligera, sutil.|;espada_larga:1d8|cortante|Versátil (1d10).|;espadon:2d6|cortante|A dos manos, pesada.|;hacha_mano:1d6|cortante|Arrojadiza, ligera.|;lanza:1d6|perforante|Arrojadiza, versátil (1d8).|;baston:1d6|contundente|Versátil (1d8).|;arco_corto:1d6|perforante|A dos manos, munición (flecha), alcance 24/96 m.|;arco_largo:1d8|perforante|A dos manos, pesada, munición (flecha), alcance 45/180 m.|;ballesta_ligera:1d8|perforante|A dos manos, munición (virote), recarga.|;mosquete:1d12|perforante|A dos manos, munición (bala), recarga.|;escudo:||+2 a la CA. Requiere entrenamiento.|Acción de utilizar para ponerlo o quitarlo;armadura_cuero:||CA 11 + Des. Armadura ligera.|1 minuto para ponerla;coraza:||CA 14 + Des (máx. 2). Armadura media.|5 minutos para ponerla;cota_malla:||CA 16. Fue 13. Desventaja en Sigilo. Armadura pesada.|10 minutos para ponerla;armadura_placas:||CA 18. Fue 15. Desventaja en Sigilo. Armadura pesada.|10 minutos para ponerla;pocion_curacion:||Recuperas 2d4 + 2 puntos de golpe.|Acción adicional;agua_bendita:2d8|radiante|Contra infernales y muertos vivientes (salvación de Des).|Sustituye un ataque;aceite:||Si el objetivo sufre fuego antes de que se seque (1 min), recibe 5 de daño de fuego.|Acción de atacar;utiles_sanador:||Diez usos. Estabiliza a una criatura con 0 PG.|Acción de utilizar;herramientas_ladron:||Forzar cerraduras o desarmar trampas (CD 15). Destreza.|Acción de utilizar;pala:||Cava un hoyo cúbico de 1,5 m en 1 hora.|;tienda:||Duermen hasta dos criaturas Pequeñas o Medianas.|;cantimplora:||Caben hasta 2 l de líquido.|".split(";").forEach(r=>{const k=r.indexOf(":"),d=BASE.find(x=>x.id===r.slice(0,k)),[a,b,c,u]=r.slice(k+1).split("|");if(d)Object.assign(d,{dano:a,tipo_dano:b,descripcion:c,costo_uso:u})});
-BASE.forEach(d=>{const i=d.id;d.categoria=/^(daga|espada_corta|espada_larga|espadon|hacha_mano|lanza|baston|arco_corto|arco_largo|ballesta_ligera|mosquete)$/.test(i)?"arma":/^(armadura_cuero|coraza|cota_malla|armadura_placas)$/.test(i)?"armadura":i==="escudo"?"escudo":/^(flecha|virote)$/.test(i)?"municion":/^(pocion_curacion|agua_bendita|aceite|racion|antorcha)$/.test(i)?"consumible":/^(herramientas_ladron|utiles_sanador|pala|palanqueta|laud)$/.test(i)?"herramienta":"equipo"});
-const D={pack:0,it:[],co:[0,0,0,0],diary:{},nt:[],cu:[],mute:0,uid:1,keys:{rot:"r",find:"/",tab:"t",u1:"1",u2:"2",u3:"3",u4:"4",u5:"5",u6:"6",u7:"7"}};
+BASE.push({id:"bolsa_contencion",nombre:"Bolsa de Contención",categoria:"magico",tamano:{ancho:2,alto:2},apilable:false,valor_po:0,peso_original_kg:7.5,descripcion:"Objeto mágico: guarda mucho más de lo que aparenta."});
+{const CP={bolsa:4,saco:8,saquito_componentes:4,aljaba:6,estuche_virotes:4,estuche_mapas:4,cesta:12,cofre:24,barril:30,bolsa_contencion:64};BASE.forEach(d=>{if(CP[d.id])d.cap=CP[d.id]})}
+const D={pack:0,it:[],co:[0,0,0,0],diary:{},nt:[],th:"madera",cv:{},vol:.5,tk:0,lg:"es",ld:null,fv:[],cn:1,cu:[],mute:0,uid:1,keys:{rot:"r",find:"/",tab:"t",u1:"1",u2:"2",u3:"3",u4:"4",u5:"5",u6:"6",u7:"7"}};
 let S=D,Q="",sel=0,tab=0,rb=null,dr=null,au=null,tt;
 try{const s=JSON.parse(localStorage.getItem("inv1")||"{}");S={...D,...s,keys:{...D.keys,...s.keys}}}catch(e){}
 const save=()=>{try{localStorage.setItem("inv1",JSON.stringify(S))}catch(e){}};
 const cat=()=>BASE.concat(S.cu),def=id=>cat().find(d=>d.id===id)||{nombre:id,tamano:{ancho:1,alto:1}},P=()=>PK[S.pack];
 const dm=i=>{const t=def(i.id).tamano,a=Math.max(1,t.ancho),b=Math.max(1,t.alto);return i.r?[b,a]:[a,b]};
 const mt=n=>!Q||N(Q).split(" ").filter(Boolean).every(t=>n.includes(t));
-function toast(m){const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,1800)}
-function snd(t){if(S.mute)return;try{au=au||new(window.AudioContext||window.webkitAudioContext)();const T={pick:[[520],.09,"sine"],put:[[330],.16,"sine"],rot:[[440,520],.07,"sine"],err:[[190],.2,"triangle"],coin:[[880,1320],.12,"sine"],use:[[660,880],.15,"sine"]}[t];T[0].forEach((f,k)=>{const o=au.createOscillator(),g=au.createGain(),s=au.currentTime+k*.07;o.type=T[2];o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+T[1]);o.connect(g);g.connect(au.destination);o.start(s);o.stop(s+T[1]+.05)})}catch(e){}}
-function fits(x,y,w,h,ig){const C=P()[1],R=P()[2];if(x<0||y<0||x+w>C||y+h>R)return 0;return!S.it.some(i=>{if(i.at!=="g"||i.u===ig)return 0;const[a,b]=dm(i);return x<i.x+a&&i.x<x+w&&y<i.y+b&&i.y<y+h})}
+function toast(m){const t=$("#toast");t.textContent=T(m);t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,1800)}
+function snd(t){if(S.mute)return;try{au=au||new(window.AudioContext||window.webkitAudioContext)();const T={pick:[[520],.09,"sine"],put:[[330],.16,"sine"],rot:[[440,520],.07,"sine"],err:[[190],.2,"triangle"],coin:[[880,1320],.12,"sine"],use:[[660,880],.15,"sine"]}[t];T[0].forEach((f,k)=>{const o=au.createOscillator(),g=au.createGain(),s=au.currentTime+k*.07;o.type=T[2];o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.12*(S.vol==null?.5:S.vol)),s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+T[1]);o.connect(g);g.connect(au.destination);o.start(s);o.stop(s+T[1]+.05)})}catch(e){}}
+function fits(x,y,w,h,ig){const C=P()[1],R=P()[2];if(x<0||y<0||x+w>C||y+h>R)return 0;return!S.it.some(i=>{if(i.at!=="g"||(ig&&ig.has?ig.has(i.u):i.u===ig))return 0;const[a,b]=dm(i);return x<i.x+a&&i.x<x+w&&y<i.y+b&&i.y<y+h})}
 function auto(i){const C=P()[1],R=P()[2];for(const r of[0,1]){i.r=r;const[w,h]=dm(i);for(let y=0;y<=R-h;y++)for(let x=0;x<=C-w;x++)if(fits(x,y,w,h,i.u)){i.at="g";i.x=x;i.y=y;return 1}}i.r=0;return 0}
 function add(d){let it=d.apilable&&S.it.find(i=>i.id===d.id&&i.q<(d.max_pila||1));if(it)it.q++;else{it={u:S.uid++,id:d.id,q:1,r:0,at:null};if(!auto(it)){snd("err");toast("No hay espacio en la mochila");return}S.it.push(it)}snd("put");draw()}
 function slots(){return[["eA","Armadura"],["eS","Escudo"],["eW","Arma"],...Array.from({length:P()[3]},(_,k)=>["b"+k,"Cinturón "+(k+1)])]}
-function chip(i,w,h,c){const d=def(i.id),e=E("div","it"+(sel===i.u?" sl":"")),s=E("span");s.textContent=d.nombre;e.append(s);if(i.q>1){const b=E("b");b.textContent=i.q;e.append(b)}
-e.dataset.u=i.u;e.dataset.n=N(d.nombre);e.title=d.nombre+" · "+(d.valor_po||0)+" po · "+(d.peso_original_kg||0)+" kg";e.tabIndex=0;
+function chip(i,w,h,c){const d=def(i.id),e=E("div","it"+(sel===i.u?" sl":"")+(MS.has(i.u)?" ms":"")),s=E("span");s.textContent=d.nombre;e.append(s);if(i.q>1){const b=E("b");b.textContent=i.q;e.append(b)}if(cap(i)){const g=E("em");g.textContent=cuse(i)+"/"+cap(i);e.append(g)}
+e.dataset.u=i.u;e.dataset.n=N(d.nombre);e.setAttribute("aria-label",d.nombre+", "+(d.valor_po||0)+" po");e.tabIndex=0;
 e.style.background="hsl("+([...i.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)*37%360)+" 38% 28%)";if(w){e.style.width=w*c+"px";e.style.height=h*c+"px"}return e}
 const cs=()=>parseInt($("#grid").style.getPropertyValue("--c"));
 let CQ="",ps=null,skip=0,dd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const kg=x=>(Math.round(x*100)/100)+" kg",wt=f=>S.it.filter(f).reduce((a,i)=>a+(def(i.id).peso_original_kg||0)*i.q,0);
-const SO={n:(a,b)=>a.nombre.localeCompare(b.nombre),t:(a,b)=>a.tamano.ancho*a.tamano.alto-b.tamano.ancho*b.tamano.alto,v:(a,b)=>(b.valor_po||0)-(a.valor_po||0),p:(a,b)=>(b.peso_original_kg||0)-(a.peso_original_kg||0)};
-function slotEl(k,n){const s=E("div","slot"),l=E("small");l.textContent=n;s.dataset.s=k;s.append(l);const i=S.it.find(x=>x.at===k);if(i)s.append(chip(i,0));return s}
+const kg=x=>(Math.round(x*100)/100)+" kg",wt=f=>S.it.filter(f).reduce((a,i)=>a+(def(i.id).peso_original_kg||0)*i.q+inv(i,"peso_original_kg"),0);
+const SO={c:(a,b)=>(a.categoria||"").localeCompare(b.categoria||""),n:(a,b)=>a.nombre.localeCompare(b.nombre),t:(a,b)=>a.tamano.ancho*a.tamano.alto-b.tamano.ancho*b.tamano.alto,v:(a,b)=>(b.valor_po||0)-(a.valor_po||0),p:(a,b)=>(b.peso_original_kg||0)-(a.peso_original_kg||0)};
+let UH=[],RH=[],cur="",MS=new Set(),SH=null;
+const po=x=>(Math.round(x*100)/100).toLocaleString(S.lg==="en"?"en":"es")+" po",vl=f=>S.it.filter(f).reduce((a,i)=>a+(def(i.id).valor_po||0)*i.q+inv(i,"valor_po"),0);
+function hist(back){const a=back?UH:RH,b=back?RH:UH;if(!a.length){toast(back?"Nada que deshacer":"Nada que rehacer");return}b.push(cur);cur=a.pop();const[it,pk]=JSON.parse(cur);S.it=it;S.pack=pk;H=null;hd();snd("rot");draw()}
+function KB(e){if((e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)){e.preventDefault();hist(e.key.toLowerCase()==="z"&&!e.shiftKey);return 1}
+const f=document.activeElement,c=f&&f.classList;if(!c)return 0;const i=c.contains("it")&&S.it.find(x=>x.u==f.dataset.u);
+if(c.contains("slot")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(f.dataset.s);return 1}
+if(!i)return 0;const fo=()=>{sel=i.u;draw();const n=document.querySelector('.it[data-u="'+i.u+'"]');n&&n.focus()};
+if(/^Arrow/.test(e.key)&&i.at==="g"){e.preventDefault();const[w,h]=dm(i),nx=i.x+(e.key==="ArrowRight")-(e.key==="ArrowLeft"),ny=i.y+(e.key==="ArrowDown")-(e.key==="ArrowUp");if(fits(nx,ny,w,h,i.u)){i.x=nx;i.y=ny;snd("put");fo()}else snd("err");return 1}
+if(e.key==="Enter"||e.key===" "){e.preventDefault();fo();return 1}
+if(e.key==="Delete"){S.it=S.it.filter(x=>x!==i);snd("pick");draw();return 1}return 0}
+const TH={oscuro:{bg:"#140e09",pn:"#211710",tx:"#efe2cc",ac:"#e1a95a",ln:"#4a3322",bt:"#2e2016"},claro:{bg:"#efe4d0",pn:"#faf4e6",tx:"#2a1b0d",ac:"#6b3f14",ln:"#b99b72",bt:"#e8d9bd"}};
+function theme(){const r=document.documentElement,t=TH[S.th]||{},c=S.cv||{},v={...t,...c};if(c.pn&&!c.bt)v.bt="color-mix(in srgb,"+c.pn+" 82%,"+(v.tx||"#888")+" 18%)";if((c.bg||c.tx)&&!c.ln)v.ln="color-mix(in srgb,"+(v.bg||"#888")+" 55%,"+(v.tx||"#888")+" 45%)";["bg","pn","tx","ac","ln","bt"].forEach(k=>v[k]?r.style.setProperty("--"+k,v[k]):r.style.removeProperty("--"+k));r.classList.toggle("tc",!!S.tk)}
+function sinit(){const g=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();$("#st").value=S.th;[["c1","bg"],["c2","pn"],["c3","tx"],["c4","ac"]].forEach(([i,k])=>{const v=g(k);if(/^#[0-9a-f]{6}$/i.test(v))$("#"+i).value=v});$("#sv").value=Math.round((S.vol==null?.5:S.vol)*100);$("#sg").value=S.lg||"es";$("#sc").checked=S.cn!==0;vol();$("#sk").checked=!!S.tk}
+const PKS=[["Artista",40,"campana:1,cantimplora:1,disfraz:3,espejo:1,aceite:8,linterna_ojo_buey:1,petate:1,racion:9,yesquero:1"],["Diplomático",39,"cofre:1,estuche_mapas:2,aceite:4,papel:5,pergamino:5,lampara:1,perfume:1,pluma:5,ropas_calidad:1,tinta:1,yesquero:1"],["Erudito",40,"aceite:10,pergamino:10,lampara:1,libro:1,pluma:1,tinta:1,yesquero:1"],["Explorador",10,"antorcha:10,cantimplora:1,cuerda:1,aceite:2,petate:1,racion:10,yesquero:1"],["Explorador de mazmorras",12,"abrojos:1,antorcha:10,cantimplora:1,cuerda:1,aceite:2,palanqueta:1,racion:10,yesquero:1"],["Ladrón",16,"bolas_metal:1,campana:1,cantimplora:1,cuerda:1,aceite:7,linterna_sorda:1,palanqueta:1,racion:5,vela:10,yesquero:1"],["Sacerdote",33,"agua_bendita:1,lampara:1,manta:1,racion:7,tunica:1,yesquero:1"]];
+function addPack(k){const bk=JSON.stringify(S.it);let ok=1;PKS[k][2].split(",").forEach(r=>{const[id,n]=r.split(":"),d=def(id);for(let q=0;q<+n&&ok;q++){let t=d.apilable&&S.it.find(i=>i.id===id&&i.q<(d.max_pila||1));if(t)t.q++;else{t={u:S.uid++,id,q:1,r:0,at:null};if(auto(t))S.it.push(t);else ok=0}}});
+if(!ok){S.it=JSON.parse(bk);snd("err");toast("No hay espacio para todo el paquete")}else{snd("put");toast("Paquete añadido: "+PKS[k][0])}$("#d7").close();draw()}
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),ub=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const strm=(u,T)=>new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer().then(b=>new Uint8Array(b));
+async function pack(){const j=new TextEncoder().encode(JSON.stringify({p:S.pack,i:S.it.map(i=>[i.id,i.q,i.r,i.at,i.x,i.y,i.in]),c:S.co,u:S.cu}));return window.CompressionStream?"z"+b64(await strm(j,new CompressionStream("deflate-raw"))):"j"+b64(j)}
+async function unpack(t){let u=ub(t.slice(1));if(t[0]==="z")u=await strm(u,new DecompressionStream("deflate-raw"));return JSON.parse(new TextDecoder().decode(u))}
+const tip=$("#tip"),hideTip=()=>{tip.hidden=true};
+function showTip(e){if(e.pointerType==="touch"||H||(dr&&dr.mv))return hideTip();const el=e.target.closest&&e.target.closest(".it,.cr");if(!el)return hideTip();let d,ins;if(el.classList.contains("cr"))d=def(el.dataset.id);else{const i=S.it.find(x=>x.u==el.dataset.u);if(!i)return hideTip();d=def(i.id);ins=i}
+tip.replaceChildren(...[[d.nombre,"b"],[(d.categoria||"").replace(/_/g," ")+" · "+Math.max(1,d.tamano.ancho)+"×"+Math.max(1,d.tamano.alto)+" · "+kg(d.peso_original_kg||0)+" · "+(d.valor_po||0)+" po","small"],[d.dano?d.dano+" "+(d.tipo_dano||""):"","div"],[d.descripcion||"","div"],[d.costo_uso?"Uso: "+d.costo_uso:"","div"],[ins&&ins.in&&ins.in.length?"Contiene: "+ins.in.map(c=>def(c.id).nombre+(c.q>1?" ×"+c.q:"")).join(", "):"","div"]].filter(x=>x[0]).map(([t,g])=>{const n=E(g);n.textContent=t;return n}));
+tr(tip);tip.hidden=false;tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+"px";tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+14))+"px"}
+let qs=null,qlp,jqp;
+const lib=u=>new Promise(ok=>{const e=document.createElement("script");e.src=u;e.onload=e.onerror=ok;document.head.append(e)});
+async function enc(o){const j=new TextEncoder().encode(JSON.stringify(o));return window.CompressionStream?"z"+b64(await strm(j,new CompressionStream("deflate-raw"))):"j"+b64(j)}
+async function drawQR(l,el){if(l.length>2300){toast("Demasiado grande para un QR: usa el enlace o menos objetos");return}if(!window.qrcode){qlp=qlp||lib("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");await qlp}if(!window.qrcode){toast("No se pudo cargar el generador de QR");return}const q=qrcode(0,"L");q.addData(l);q.make();el.innerHTML=q.createSvgTag(4,4)}
+async function decode(src,w,h){const cv=document.createElement("canvas"),k=Math.min(1,1100/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);const cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(src,0,0,cv.width,cv.height);
+if(window.BarcodeDetector){try{const r=await new BarcodeDetector({formats:["qr_code"]}).detect(cv);if(r.length)return r[0].rawValue}catch(e){}}
+if(!window.jsQR){jqp=jqp||lib("https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js");await jqp}
+if(window.jsQR){const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height);if(r)return r.data}return null}
+async function impCat(t){try{t=t.trim();let a;if(t.startsWith("INV1:"))a=await unpack(t.slice(5));else{t=t.replace(/^\s*\/\/.*$/gm,"");a=JSON.parse("["+t.slice(t.indexOf("{"),t.lastIndexOf("}")+1)+"]")}a=a.filter(o=>o&&o.id&&o.tamano);if(!a.length)throw 0;a.forEach(o=>{S.cu=S.cu.filter(x=>x.id!==o.id);S.cu.push(o)});snd("put");draw();toast(a.length+" objetos importados")}catch(e){toast("Catálogo no válido")}}
+async function onScan(t){try{if(t.includes("#c=")){SH=await unpack(t.split("#c=")[1]);$("#d3").close();$("#d9").showModal()}else await impCat(t)}catch(e){toast("QR no válido")}}
+function qstop(){if(qs){qs.getTracks().forEach(t=>t.stop());qs=null}$("#dq").close()}
+const ENS=`Acento|Accent
+Ajustes|Settings
+Alto (celdas) *|Height (cells) *
+Ancho (celdas) *|Width (cells) *
+Apunta la cámara al código QR.|Point the camera at the QR code.
+Arma|Weapon
+Armadura|Armor
+Atajos de teclado|Keyboard shortcuts
+Buscar en el catálogo|Search the catalog
+Buscar en las notas|Search notes
+Cancelar|Cancel
+Cargar|Load
+Cargar personaje|Load character
+Categoría|Category
+Categoría *|Category *
+Catálogo|Catalog
+Catálogo de objetos|Item catalog
+Cerrar|Close
+Cinturón|Belt
+Compartir inventario|Share inventory
+Consumible|Consumable
+Copia o pega aquí el personaje, o un catálogo de objetos (el mismo formato de items.js). También puedes importar un catálogo leyendo un código QR.|Copy or paste a character or an item catalog here (same format as items.js). You can also import a catalog by reading a QR code.
+Copiar enlace|Copy link
+Coste de uso (opcional)|Usage cost (optional)
+Crear objeto|Create item
+Cuadrícula de la mochila|Backpack grid
+Datos|Data
+Daño, ej. 1d8 (opcional)|Damage, e.g. 1d8 (optional)
+Descripción (opcional)|Description (optional)
+Deshacer|Undo
+Deshacer (Ctrl+Z)|Undo (Ctrl+Z)
+Elegir mochila|Choose backpack
+Equipo|Equipment
+Equipo de aventurero|Adventuring gear
+Escanear código QR|Scan QR code
+Escribe aquí…|Write here…
+Escribe una nota…|Write a note…
+Escudo|Shield
+Este enlace trae un inventario. Si lo cargas, reemplaza el actual (puedes deshacerlo con Ctrl+Z).|This link contains an inventory. Loading it replaces the current one (you can undo it with Ctrl+Z).
+Etiquetas separadas por coma|Comma-separated tags
+Exportar personaje|Export character
+Fondo|Background
+Guardar nota|Save note
+Herramienta|Tool
+Ignorar|Ignore
+Importar catálogo|Import catalog
+Inventario|Inventory
+Inventario compartido|Shared inventory
+Los campos con * son obligatorios; el resto es opcional.|Fields marked * are required; the rest are optional.
+Los objetos se añaden sueltos. La mochila no se incluye porque ya la elegiste arriba.|Items are added individually. The backpack is not included because you already chose it above.
+Madera (por defecto)|Wood (default)
+Mochila|Backpack
+Modo táctil (botones y celdas más grandes)|Touch mode (larger buttons and cells)
+Mostrar QR|Show QR
+Munición|Ammunition
+Más claro|Lighter
+Más oscuro|Darker
+Máx. por pila, 0 = no apilable (opcional)|Max per stack, 0 = not stackable (optional)
+Nombre|Name
+Nombre *|Name *
+Notas|Notes
+Objeto nuevo|New item
+Ordenar|Sort
+Otro|Other
+Paneles|Panels
+Paquetes de equipo|Equipment packs
+Peso|Weight
+Peso en kg (opcional)|Weight in kg (optional)
+QR de mis objetos|QR of my items
+Quitar vínculos|Remove links
+Rehacer|Redo
+Rehacer (Ctrl+Y)|Redo (Ctrl+Y)
+Resaltar en la mochila (tecla /)|Highlight in the backpack (key /)
+Restablecer|Reset
+Restablecer colores|Reset colors
+Sonido|Sound
+Tamaño|Size
+Tema|Theme
+Tesoro|Treasure
+Texto|Text
+Tipo de daño (opcional)|Damage type (optional)
+Toca una ranura para elegir un objeto de tu mochila.|Tap a slot to choose an item from your backpack.
+Título|Title
+Título (opcional)|Title (optional)
+Vaciar ranura|Empty slot
+Valor|Value
+Valor de la mochila|Backpack value
+Valor en po (opcional)|Value in gp (optional)
+Vincular objeto|Link item
+🎒 Vincular objeto…|🎒 Link item…
+Volumen de los sonidos|Sound volume
+pc|cp
+pp|sp
+po|gp
+ppt|pp
+⇄ Datos|⇄ Data
+☑ Añadir tarea|☑ Add task
+⚙ Ajustes|⚙ Settings
+＋ Nota con editor|＋ Note with editor
+＋ Objeto nuevo|＋ New item
+📌 Fijar|📌 Pin
+📦 Paquetes|📦 Packs
+📷 Leer QR con la cámara|📷 Scan QR with camera
+🔗 Compartir|🔗 Share
+🖼 Leer QR desde una imagen|🖼 Read QR from an image
+🗑 Eliminar|🗑 Delete
+🗑 Quitar|🗑 Remove
+A cinturón|To belt
+A mochila|To backpack
+Artista|Entertainer
+Diplomático|Diplomat
+Erudito|Scholar
+Explorador|Explorer
+Explorador de mazmorras|Dungeoneer
+Ladrón|Burglar
+Sacerdote|Priest
+Aún no tienes objetos personalizados|You don't have custom items yet
+Buscar|Search
+Cambiar pestaña|Switch tab
+Color|Color
+Datos en formato JSON|Data in JSON format
+Demasiado grande para un QR: usa el enlace o menos objetos|Too large for a QR: use the link or fewer items
+Elige un objeto para|Choose an item for
+Carga|Load
+Paquete añadido|Pack added
+Usas|You use
+Empuñas|You wield
+Peso equipado|Equipped weight
+Uso|Use
+Contiene|Contains
+Contenedor|Container
+Enlace copiado|Link copied
+Enlace no válido|Invalid link
+Equipo y cinturón|Equipment and belt
+Escribe un nombre|Enter a name
+Ese objeto no va en esa ranura|That item doesn't go in that slot
+Este navegador no permite usar la cámara aquí|This browser doesn't allow camera use here
+Etiquetas de la nota|Note tags
+Extra grande|Extra large
+Grande|Large
+JSON no válido|Invalid JSON
+La nota está vacía|The note is empty
+Ligera|Light
+Mediana|Medium
+Pequeña|Small
+Monedas|Coins
+Nada que deshacer|Nothing to undo
+Nada que rehacer|Nothing to redo
+No caben todos los objetos en esa mochila|Not all items fit in that backpack
+No hay espacio en la mochila|No room in the backpack
+Sin espacio en la mochila|No room in the backpack
+Sin espacio|No room
+No hay espacio para todo el paquete|No room for the whole pack
+No se pudo acceder a la cámara|Could not access the camera
+No se pudo cargar el generador de QR|Could not load the QR generator
+No se pudo colocar|Could not place it
+Nota fijada|Note pinned
+Nota sin fijar|Note unpinned
+Objeto tirado|Item dropped
+Objeto eliminado|Item deleted
+Objetos en la mochila|Items in the backpack
+Personaje cargado|Character loaded
+QR no válido|Invalid QR
+Catálogo no válido|Invalid catalog
+Añadido al catálogo|Added to the catalog
+Cinturón lleno|Belt is full
+Sin espacio: coloca o tira el objeto|No room: place or drop the item
+Resaltar objetos en la mochila|Highlight items in the backpack
+Texto de la nota|Note text
+Tiraste 1|You dropped 1
+Total|Total
+Título de la nota|Note title
+↺ Girar a la izquierda|↺ Rotate left
+↻ Girar a la derecha|↻ Rotate right
+✂ Tomar mitad|✂ Take half
+✕ Quitar selección|✕ Clear selection
+Girar a la derecha (con Mayús, a la izquierda)|Rotate right (with Shift, left)
+Idioma|Language
+Silenciar|Mute
+Favorito|Favorite
+Todas las categorías|All categories
+★ Solo favoritos|★ Favorites only
+Contenedores (bolsas con espacio interior)|Containers (bags with inner space)
+Capacidad como contenedor, en celdas (opcional)|Container capacity, in cells (optional)
+Exportar plantilla de idioma|Export language template
+Importar idioma|Import language
+Idioma importado|Language imported
+Plantilla de idioma|Language template
+📂 Contenido|📂 Contents
+Sacar|Take out
+Vacío|Empty
+No cabe en el contenedor|It doesn't fit in the container
+No cabe el contenido en la mochila: libera espacio|The contents don't fit in the backpack: free up space
+Un contenedor no cabe dentro de otro|A container can't go inside another
+Contenido|Contents
+Madera|Wood
+arma|weapon
+armadura|armor
+escudo|shield
+municion|ammunition
+consumible|consumable
+herramienta|tool
+equipo|gear
+herramientas artesano|artisan tools
+equipo aventurero|adventuring gear
+juego|game
+instrumento|instrument
+canalizador arcano|arcane focus
+canalizador druidico|druidic focus
+simbolo sagrado|holy symbol
+tesoro|treasure
+otro|other
+magico|magic
+personalizado|custom
+objeto|item
+~ perforante| piercing
+~ cortante| slashing
+~ contundente| bludgeoning
+~ radiante| radiant
+~ seleccionados| selected
+~ objetos importados| items imported
+~ celdas| cells
+~ ranuras de cinturón| belt slots
+~ ranuras| slots
+~FUE mín. |Min. STR 
+~Enlace de |Link of 
+~ caracteres. Quien lo abra podrá cargar este inventario.| characters. Whoever opens it can load this inventory.
+~No hay espacio para girar hacia |No room to rotate 
+~la izquierda/arriba|left/up
+~la derecha/abajo|right/down
+~Mochila ligera|Light backpack
+~Mochila pequeña|Small backpack
+~Mochila mediana|Medium backpack
+~Mochila extra grande|Extra large backpack
+~Mochila grande|Large backpack
+~Mochila |Backpack 
+~Cinturón |Belt 
+~Usar cinturón |Use belt 
+Arrojadiza, ligera, sutil.|Thrown, light, finesse.
+Ligera, sutil.|Light, finesse.
+Versátil (1d10).|Versatile (1d10).
+A dos manos, pesada.|Two-handed, heavy.
+Arrojadiza, ligera.|Thrown, light.
+Arrojadiza, versátil (1d8).|Thrown, versatile (1d8).
+Versátil (1d8).|Versatile (1d8).
+A dos manos, munición (flecha), alcance 24/96 m.|Two-handed, ammunition (arrow), range 24/96 m.
+A dos manos, pesada, munición (flecha), alcance 45/180 m.|Two-handed, heavy, ammunition (arrow), range 45/180 m.
+A dos manos, munición (virote), recarga.|Two-handed, ammunition (bolt), loading.
+A dos manos, munición (bala), recarga.|Two-handed, ammunition (bullet), loading.
++2 a la CA. Requiere entrenamiento.|+2 AC. Requires training.
+Acción de utilizar para ponerlo o quitarlo|Utilize action to don or doff
+CA 11 + Des. Armadura ligera.|AC 11 + Dex. Light armor.
+1 minuto para ponerla|1 minute to don
+CA 14 + Des (máx. 2). Armadura media.|AC 14 + Dex (max 2). Medium armor.
+5 minutos para ponerla|5 minutes to don
+CA 16. Fue 13. Desventaja en Sigilo. Armadura pesada.|AC 16. Str 13. Disadvantage on Stealth. Heavy armor.
+10 minutos para ponerla|10 minutes to don
+CA 18. Fue 15. Desventaja en Sigilo. Armadura pesada.|AC 18. Str 15. Disadvantage on Stealth. Heavy armor.
+Recuperas 2d4 + 2 puntos de golpe.|You regain 2d4 + 2 hit points.
+Acción adicional|Bonus action
+Contra infernales y muertos vivientes (salvación de Des).|Against fiends and undead (Dex save).
+Sustituye un ataque|Replaces an attack
+Si el objetivo sufre fuego antes de que se seque (1 min), recibe 5 de daño de fuego.|If the target takes fire damage before it dries (1 min), it takes 5 fire damage.
+Acción de atacar|Attack action
+Diez usos. Estabiliza a una criatura con 0 PG.|Ten uses. Stabilizes a creature with 0 HP.
+Acción de utilizar|Utilize action
+Forzar cerraduras o desarmar trampas (CD 15). Destreza.|Pick locks or disarm traps (DC 15). Dexterity.
+Cava un hoyo cúbico de 1,5 m en 1 hora.|Digs a 1.5 m cubic hole in 1 hour.
+Duermen hasta dos criaturas Pequeñas o Medianas.|Sleeps up to two Small or Medium creatures.
+Caben hasta 2 l de líquido.|Holds up to 2 liters of liquid.
+Objeto mágico: guarda mucho más de lo que aparenta.|Magic item: holds far more than it appears.
+Bastón|Quarterstaff
+Daga|Dagger
+Garrote|Club
+Garrote Grande|Greatclub
+Hacha de Mano|Handaxe
+Hoz|Sickle
+Jabalina|Javelin
+Lanza|Spear
+Martillo Ligero|Light Hammer
+Maza|Mace
+Arco Corto|Shortbow
+Ballesta Ligera|Light Crossbow
+Dardo|Dart
+Honda|Sling
+Alabarda|Halberd
+Cimitarra|Scimitar
+Espada Corta|Shortsword
+Espada Larga|Longsword
+Espadón|Greatsword
+Estoque|Rapier
+Guja|Glaive
+Hacha a Dos Manos|Greataxe
+Hacha de Guerra|Battleaxe
+Lanza de Caballería|Lance
+Látigo|Whip
+Lucero del Alba|Morningstar
+Mangual|Flail
+Martillo de Guerra|Warhammer
+Maza de Dos Manos|Maul
+Pica|Pike
+Pico de Guerra|War Pick
+Tridente|Trident
+Arco Largo|Longbow
+Ballesta de Mano|Hand Crossbow
+Ballesta Pesada|Heavy Crossbow
+Cerbatana|Blowgun
+Mosquete|Musket
+Pistola|Pistol
+Herramientas de Albañil|Mason's Tools
+Herramientas de Alfarero|Potter's Tools
+Herramientas de Carpintero|Carpenter's Tools
+Armadura Acolchada|Padded Armor
+Armadura de Cuero|Leather Armor
+Armadura de Cuero Tachonado|Studded Leather Armor
+Armadura de Pieles|Hide Armor
+Camisa de Malla|Chain Shirt
+Cota de Escamas|Scale Mail
+Coraza|Breastplate
+Media Armadura|Half Plate Armor
+Cota Guarnecida|Ring Mail
+Cota de Malla|Chain Mail
+Armadura de Bandas|Splint Armor
+Armadura de Placas|Plate Armor
+Flecha|Arrow
+Virote|Bolt
+Bala de Arma de Fuego|Firearm Bullet
+Proyectil de Honda|Sling Bullet
+Dardo de Cerbatana|Blowgun Dart
+Suministros de Alquimista|Alchemist's Supplies
+Suministros de Cervecero|Brewer's Supplies
+Suministros de Calígrafo|Calligrapher's Supplies
+Herramientas de Cartógrafo|Cartographer's Tools
+Herramientas de Zapatero|Cobbler's Tools
+Útiles de Cocinero|Cook's Utensils
+Herramientas de Soplador de Vidrio|Glassblower's Tools
+Herramientas de Joyero|Jeweler's Tools
+Herramientas de Curtidor|Leatherworker's Tools
+Suministros de Pintor|Painter's Supplies
+Herramientas de Herrero|Smith's Tools
+Herramientas de Manitas|Tinker's Tools
+Herramientas de Tejedor|Weaver's Tools
+Herramientas de Ebanista|Woodcarver's Tools
+Útiles para Disfrazarse|Disguise Kit
+Útiles para Falsificar|Forgery Kit
+Útiles de Herborista|Herbalism Kit
+Herramientas de Navegante|Navigator's Tools
+Útiles de Envenenador|Poisoner's Kit
+Herramientas de Ladrón|Thieves' Tools
+Dados|Dice Set
+Ajedrez Dragón|Dragonchess Set
+Naipes|Playing Cards
+Apuesta de los Tres Dragones|Three-Dragon Ante Set
+Gaita|Bagpipes
+Tambor|Drum
+Dulcémele|Dulcimer
+Flauta|Flute
+Cuerno|Horn
+Laúd|Lute
+Lira|Lyre
+Flauta de Pan|Pan Flute
+Chirimía|Shawm
+Viola|Viol
+Cristal (Canalizador Arcano)|Crystal (Arcane Focus)
+Orbe (Canalizador Arcano)|Orb (Arcane Focus)
+Vara (Canalizador Arcano)|Rod (Arcane Focus)
+Bastón (Canalizador Arcano)|Staff (Arcane Focus)
+Varita (Canalizador Arcano)|Wand (Arcane Focus)
+Rama de Muérdago (Canalizador Druídico)|Sprig of Mistletoe (Druidic Focus)
+Bastón de Madera (Canalizador Druídico)|Wooden Staff (Druidic Focus)
+Varita de Tejo (Canalizador Druídico)|Yew Wand (Druidic Focus)
+Amuleto (Símbolo Sagrado)|Amulet (Holy Symbol)
+Emblema (Símbolo Sagrado)|Emblem (Holy Symbol)
+Relicario (Símbolo Sagrado)|Reliquary (Holy Symbol)
+Saquito de Componentes|Component Pouch
+Poción de Curación|Potion of Healing
+Ácido|Acid
+Fuego de Alquimista|Alchemist's Fire
+Antitoxina|Antitoxin
+Agua Bendita|Holy Water
+Aceite|Oil
+Veneno Básico|Basic Poison
+Ración (1 día)|Ration (1 day)
+Antorcha|Torch
+Vela|Candle
+Perfume|Perfume
+Tinta (frasco de 30 ml)|Ink (30 ml bottle)
+Bolas de Metal (bolsa de 1.000)|Ball Bearings (bag of 1,000)
+Barril|Barrel
+Cesta|Basket
+Petate|Bedroll
+Campana|Bell
+Manta|Blanket
+Polipasto|Block and Tackle
+Libro|Book
+Botella de Vidrio|Glass Bottle
+Cubo|Bucket
+Abrojos (bolsa de 20)|Caltrops (bag of 20)
+Estuche para Virotes de Ballesta|Crossbow Bolt Case
+Estuche para Mapas o Pergaminos|Map or Scroll Case
+Cadena (3 m)|Chain (3 m)
+Cofre|Chest
+Ropas de Calidad|Fine Clothes
+Ropas de Viaje|Traveler's Clothes
+Disfraz|Costume
+Palanqueta|Crowbar
+Frasco|Flask
+Garfio de Escalada|Grappling Hook
+Útiles de Sanador|Healer's Kit
+Útiles de Escalada|Climber's Kit
+Cuerda (15 m)|Rope (15 m)
+Trampa de Caza|Hunting Trap
+Pluma|Ink Pen
+Jarro|Jug
+Escalera (3 m)|Ladder (3 m)
+Lámpara|Lamp
+Linterna de Ojo de Buey|Bullseye Lantern
+Linterna Sorda|Hooded Lantern
+Cerradura|Lock
+Lupa|Magnifying Glass
+Esposas|Manacles
+Espejo|Mirror
+Red|Net
+Papel (una hoja)|Paper (one sheet)
+Pergamino (una hoja)|Parchment (one sheet)
+Vara (3 m)|Pole (3 m)
+Olla de Hierro|Iron Pot
+Bolsa|Pouch
+Aljaba|Quiver
+Ariete Portátil|Portable Ram
+Túnica|Robe
+Saco|Sack
+Pala|Shovel
+Silbato de Supervivencia|Signal Whistle
+Punta de Hierro|Iron Spike
+Catalejo|Spyglass
+Cordel (3 m)|String (3 m)
+Tienda|Tent
+Tienda de Campaña|Tent
+Yesquero|Tinderbox
+Vial|Vial
+Cantimplora|Waterskin
+Mapa|Map
+Pergamino de Conjuro (Truco)|Spell Scroll (Cantrip)
+Pergamino de Conjuro (Nivel 1)|Spell Scroll (Level 1)
+Bolsa de Contención|Bag of Holding
+Arrastra para mover o desde el catálogo para añadir · Clic derecho en una pila: tomar la mitad (clic izq. coloca todo, clic der. coloca uno) · Doble clic: juntar pilas · Mayús + clic: enviar al cinturón · Soltar fuera de la cuadrícula: eliminar · Esc: devolver a la mochila. Teclado: Tab para elegir un objeto, flechas para moverlo, R gira a la derecha/abajo y Mayús+R a la izquierda/arriba, Supr para eliminarlo. Ctrl+clic selecciona varios. Ctrl+Z / Ctrl+Y deshacen y rehacen. Con varios objetos seleccionados puedes arrastrarlos en grupo. Suelta un objeto sobre un contenedor para guardarlo; clic derecho en el contenedor saca el último objeto.|Drag to move, or drag from the catalog to add · Right-click a stack: take half (left-click places all, right-click places one) · Double-click: merge stacks · Shift + click: send to belt · Drop outside the grid: delete · Esc: return to the backpack. Keyboard: Tab to pick an item, arrows to move it, R rotates right/down and Shift+R left/up, Del to delete it. Ctrl+click selects several. Ctrl+Z / Ctrl+Y undo and redo. With several items selected you can drag them as a group. Drop an item onto a container to store it; right-click the container to take out the last item.`;
+const EN=Object.fromEntries(ENS.split("\n").filter(Boolean).map(l=>{const k=l.indexOf("|");return[l.slice(0,k),l.slice(k+1)]}));
+const DI=()=>S.lg==="en"?EN:S.lg==="x"?S.ld:null;
+function FK(m){if(!m.__f)Object.defineProperty(m,"__f",{value:Object.keys(m).filter(k=>k[0]==="~").map(k=>k.slice(1)).sort((a,b)=>b.length-a.length),enumerable:false});return m.__f}
+function T(s){const m=DI();if(!m||typeof s!=="string")return s;const t=s.trim();if(t.length<2)return s;if(m[t]!==undefined)return s.replace(t,m[t]);
+if(t.endsWith(":"))return s.replace(t,T(t.slice(0,-1))+":");const i=t.indexOf(": ");if(i>0)return s.replace(t,T(t.slice(0,i))+": "+T(t.slice(i+2)));
+if(t.includes(", "))return s.replace(t,t.split(", ").map(T).join(", "));if(!/[a-záéíóúñ]{2}/i.test(t))return s;let r=s;for(const k of FK(m))if(r.includes(k))r=r.split(k).join(m["~"+k]);if(m===EN)r=r.replace(/(\d) po\b/g,"$1 gp");return r}
+const OM=new WeakMap();
+function tr(root){root=root||document.body;const L=S.lg||"es",w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest(".nc")))continue;const m=OM.get(n),b=m&&m.out===n.data?m.o:n.data,o=L==="es"?b:T(b);if(o!==n.data)n.data=o;OM.set(n,{o:b,out:o})}
+root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(e=>["placeholder","aria-label","title"].forEach(a=>{if(!e.hasAttribute(a))return;const k="o"+a.replace("-",""),x=k+"x";if(e.dataset[k]===undefined||e.getAttribute(a)!==e.dataset[x])e.dataset[k]=e.getAttribute(a);const o=L==="es"?e.dataset[k]:T(e.dataset[k]);e.setAttribute(a,o);e.dataset[x]=o}))}
+function pkl(){$("#pkl").replaceChildren(...PKS.map(([n,c,r],k)=>{const b=E("button"),s=E("small");b.dataset.a="pq_"+k;b.textContent=T(n)+" · "+c+" "+T("po");s.textContent=r.split(",").map(x=>{const[i,q]=x.split(":");return(+q>1?q+" ":"")+T(def(i).nombre)}).join(", ");b.append(document.createElement("br"),s);return b}))}
+function vol(){const v=Math.round((S.vol==null?.5:S.vol)*100);$("#so2").textContent=S.mute?"🔇":v+"%";$("#bs2").textContent=S.mute||!v?"🔇":v<40?"🔈":"🔊";$("#sv").style.setProperty("--p",v+"%")}
+const cap=o=>S.cn===0?0:(def(o.id).cap||0),inv=(i,k)=>(i.in||[]).reduce((a,c)=>a+(def(c.id)[k]||0)*c.q,0),fp=id=>Math.max(1,def(id).tamano.ancho)*Math.max(1,def(id).tamano.alto),cuse=o=>(o.in||[]).reduce((a,c)=>a+fp(c.id),0);
+function inTo(o,id,q){if(cap({id}))return 0;const d=def(id),m=d.max_pila||1;o.in=o.in||[];let n=0;while(n<q){const s=d.apilable&&o.in.find(c=>c.id===id&&c.q<m);if(s){const k=Math.min(m-s.q,q-n);s.q+=k;n+=k;continue}if(cuse(o)+fp(id)>cap(o))break;const k=Math.min(m,q-n);o.in.push({id,q:k});n+=k}return n}
+function takeOut(o){const c=o.in.pop();H={u:S.uid++,id:c.id,q:c.q,r:0,at:null};snd("pick");draw();hd()}
+function copen(o){const l=$("#cl2");l.replaceChildren(...(o.in||[]).map((c,k)=>{const r=E("div","vr"),s=E("span"),b=E("button");s.textContent=def(c.id).nombre+(c.q>1?" ×"+c.q:"");b.textContent="Sacar";b.onclick=()=>{const t={u:S.uid++,id:c.id,q:c.q,r:0,at:null};if(!auto(t)){toast("Sin espacio en la mochila");return}S.it.push(t);o.in.splice(k,1);snd("put");draw();copen(o)};r.append(s,b);return r}));
+if(!(o.in||[]).length){const p=E("p");p.textContent="Vacío";l.append(p)}$("#t10").textContent=def(o.id).nombre+" · "+cuse(o)+"/"+cap(o);if(!$("#d10").open)$("#d10").showModal();else tr($("#d10"))}
+function slotEl(k,n){const s=E("div","slot"),l=E("small");l.textContent=n;s.dataset.s=k;s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-label",n);s.append(l);const i=S.it.find(x=>x.at===k);if(i)s.append(chip(i,0));return s}
 function cr(d){const r=E("div","cr"),L=E("div","cl"),R=E("div","cd"),n=E("b"),z=E("small");r.dataset.id=d.id;n.textContent=d.nombre;z.textContent=Math.max(1,d.tamano.ancho)+"×"+Math.max(1,d.tamano.alto)+" · "+kg(d.peso_original_kg||0)+" · "+(d.valor_po||0)+" po";const ct=E("small");ct.textContent=(d.categoria||"").replace(/_/g," ");L.append(n,z,ct);
 if(d.dano){const x=E("div"),b=E("strong");b.textContent=d.dano;x.append(b," "+(d.tipo_dano||""));R.append(x)}
-[d.descripcion,d.costo_uso?"Uso: "+d.costo_uso:""].forEach(t=>{if(t){const x=E("div");x.textContent=t;R.append(x)}});r.append(L,R);const w=Math.max(1,d.tamano.ancho),h=Math.max(1,d.tamano.alto),k=Math.min(9,Math.floor(80/Math.max(w,h))),sh=E("div","sh");sh.style.cssText="width:"+w*k+"px;height:"+h*k+"px;background-color:"+col(d.id)+";background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:"+k+"px "+k+"px";r.prepend(sh);return r}
-function draw(){save();const C=P()[1],R=P()[2],av=$("#gw").clientWidth||innerWidth-40,c=Math.max(24,Math.min(40,Math.floor(av/C))),g=$("#grid");
+[d.descripcion,d.costo_uso?"Uso: "+d.costo_uso:"",d.cap?"Contenedor: "+d.cap+" celdas":""].forEach(t=>{if(t){const x=E("div");x.textContent=t;R.append(x)}});r.append(L,R);const w=Math.max(1,d.tamano.ancho),h=Math.max(1,d.tamano.alto),k=Math.min(9,Math.floor(80/Math.max(w,h))),sh=E("div","sh");sh.style.cssText="width:"+w*k+"px;height:"+h*k+"px;background-color:"+col(d.id)+";background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:"+k+"px "+k+"px";r.prepend(sh);const st=E("button","fv");st.textContent=(S.fv||[]).includes(d.id)?"★":"☆";st.setAttribute("aria-label","Favorito");st.onclick=ev=>{ev.stopPropagation();S.fv=(S.fv||[]).includes(d.id)?S.fv.filter(x=>x!==d.id):[...(S.fv||[]),d.id];draw()};r.append(st);return r}
+function draw(){save();const jj=JSON.stringify([S.it,S.pack]);if(jj!==cur){if(cur){UH.push(cur);if(UH.length>80)UH.shift()}cur=jj;RH=[]}const C=P()[1],R=P()[2],av=$("#gw").clientWidth||innerWidth-40,c=Math.max(S.tk?34:24,Math.min(S.tk?48:40,Math.floor(av/C))),g=$("#grid");
 g.innerHTML="";g.style.cssText="width:"+C*c+"px;height:"+R*c+"px;--c:"+c+"px";
 S.it.filter(i=>i.at==="g").forEach(i=>{const[w,h]=dm(i),e=chip(i,w,h,c);e.style.left=i.x*c+"px";e.style.top=i.y*c+"px";g.append(e)});
 const pv=E("div","pv");pv.id="pv";g.append(pv);
 const sl=slots();$("#eq").replaceChildren(...sl.slice(0,3).map(([k,n])=>slotEl(k,n)));$("#bt").replaceChildren(...sl.slice(3).map(([k,n])=>slotEl(k,n)));
 $("#pk").textContent="Mochila "+P()[0].toLowerCase()+" ▾";$("#pw").textContent="Carga: "+kg(wt(i=>i.at==="g"));$("#ew").textContent="Peso equipado: "+kg(wt(i=>i.at!=="g"));
 document.querySelectorAll(".cn").forEach((e,k)=>e.value=S.co[k]);$("#tv").textContent="≈ "+(S.co[0]*.01+S.co[1]*.1+S.co[2]+S.co[3]*10).toFixed(2)+" po";
-const ts=N(CQ).split(" ").filter(Boolean);$("#cl").replaceChildren(...cat().filter(d=>{const n=N([d.nombre,d.descripcion,d.dano,d.tipo_dano].join(" "));return ts.every(t=>n.includes(t))}).sort(SO[$("#so").value]).map(cr));
-const i=S.it.find(x=>x.u===sel),sb=$("#sb");sb.innerHTML="";
-if(i){const mk=(a,t)=>{const b=E("button");b.dataset.a=a;b.textContent=t;sb.append(b)};const n=E("b");n.textContent=def(i.id).nombre;sb.append(n);mk("rot","↻ Rotar");if(def(i.id).apilable){mk("dec","−1");mk("inc","+1")}if(i.q>1)mk("split","✂ Tomar mitad");mk(i.at[0]==="b"?"inv":"belt",i.at[0]==="b"?"A mochila":"A cinturón");mk("del","🗑 Quitar")}
-$("#bs").textContent=S.mute?"🔇":"🔊";mark()}
+const cs0=[...new Set(cat().map(d=>d.categoria||"otro"))].sort(),cf=$("#cf");if(cf.options.length!==cs0.length+1){const v=cf.value;cf.replaceChildren(new Option("Todas las categorías","*"),...cs0.map(c=>new Option(c.replace(/_/g," "),c)));cf.value=cs0.includes(v)?v:"*"}
+const fvs=S.fv||[],ts=N(CQ).split(" ").filter(Boolean),fa=x=>fvs.includes(x.id)?1:0;$("#cl").replaceChildren(...cat().filter(d=>{const n=N([d.nombre,d.descripcion,d.dano,d.tipo_dano].join(" "));return ts.every(t=>n.includes(t))&&(cf.value==="*"||(d.categoria||"otro")===cf.value)&&(!$("#fo").checked||fa(d))}).sort((a,b)=>fa(b)-fa(a)||SO[$("#so").value](a,b)).map(cr));
+const i=MS.size?null:S.it.find(x=>x.u===sel),sb=$("#sb");sb.innerHTML="";if(MS.size){const t=E("b");t.textContent=MS.size+" seleccionados · "+po(vl(x=>MS.has(x.u)))+" · "+kg(wt(x=>MS.has(x.u)));sb.append(t);[["msb","A cinturón"],["msd","🗑 Eliminar"],["msx","✕ Quitar selección"]].forEach(([a,l])=>{const b=E("button");b.dataset.a=a;b.textContent=l;sb.append(b)})}
+if(i){const mk=(a,t)=>{const b=E("button");b.dataset.a=a;b.textContent=t;sb.append(b)};const n=E("b");n.textContent=def(i.id).nombre;sb.append(n);mk("rot","↻ Girar a la derecha");mk("rotl","↺ Girar a la izquierda");if(def(i.id).apilable){mk("dec","−1");mk("inc","+1")}if(i.q>1)mk("split","✂ Tomar mitad");if(cap(i))mk("open","📂 Contenido");mk(i.at[0]==="b"?"inv":"belt",i.at[0]==="b"?"A mochila":"A cinturón");mk("del","🗑 Quitar")}
+{const vm=vl(i=>i.at==="g"),ve=vl(i=>i.at!=="g"),vc=S.co[0]*.01+S.co[1]*.1+S.co[2]+S.co[3]*10,tp=S.it.slice().sort((a,b)=>(def(b.id).valor_po||0)*b.q-(def(a.id).valor_po||0)*a.q).slice(0,5).filter(x=>def(x.id).valor_po);
+$("#vv").replaceChildren(...[["Objetos en la mochila",po(vm)],["Equipo y cinturón",po(ve)],["Monedas",po(vc)],["Total",po(vm+ve+vc)],...tp.map(x=>["↳ "+def(x.id).nombre+(x.q>1?" ×"+x.q:""),po((def(x.id).valor_po||0)*x.q)])].map(([a,b])=>{const d=E("div","vr"),x=E("span"),y=E("b");x.textContent=a;y.textContent=b;d.append(x,y);return d}))}
+$("#bs").textContent=S.mute?"🔇":"🔊";mark();tr()}
 function pick(k){if($("#d4").open)return;ps=k;const C=P()[1],R=P()[2],c=Math.max(16,Math.min(26,Math.floor(Math.min(innerWidth-90,440)/C))),g=E("div","mg");g.style.cssText="position:relative;width:"+C*c+"px;height:"+R*c+"px;--c:"+c+"px";
 S.it.filter(i=>i.at==="g"&&ok(i,k)).forEach(i=>{const[w,h]=dm(i),e=chip(i,w,h,c);e.style.left=i.x*c+"px";e.style.top=i.y*c+"px";e.style.cursor="pointer";e.onclick=()=>{if(put(i,k,{at:"g"})){$("#d4").close();draw()}else toast("No se pudo colocar")};g.append(e)});
 $("#pt").textContent="Elige un objeto para: "+slots().find(s=>s[0]===k)[1];$("#pb").replaceChildren(g.children.length?g:Object.assign(E("p"),{textContent:"No tienes objetos compatibles en la mochila."}));$("#d4").showModal()}
 let ne=null;const NC=[0,35,120,200,350,270];
-function nlist(){const q=N($("#nq").value||"").split(" ").filter(Boolean),L=S.nt.filter(n=>{const t=N(n.t+" "+n.x);return q.every(w=>t.includes(w))}).sort((a,b)=>(b.p-a.p)||(b.d-a.d));
-$("#ng").replaceChildren(...L.map(n=>{const e=E("div","nc"+(n.p?" pn":"")),h=E("b"),p=E("p"),m=E("small");h.textContent=n.t;p.textContent=n.x;m.textContent=(n.p?"📌 ":"")+new Date(n.d).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"});if(n.c)e.style.background="hsl("+n.c+" 45% 50% / .35)";e.append(h,p,m);e.onclick=()=>nopen(n);return e}));save()}
-function nopen(n){ne=n;$("#et").value=n.t;$("#ex").value=n.x;$("#ec").replaceChildren(...NC.map(c=>{const b=E("button","sw");b.title="Color";b.style.background=c?"hsl("+c+" 45% 50%)":"var(--bt)";b.onclick=()=>{n.c=c;nlist()};return b}));$("#d6").showModal()}
+function nlist(){const q=N($("#nq").value||"").split(" ").filter(Boolean),L=S.nt.filter(n=>{const t=N(n.t+" "+n.x+" "+(n.g||"")+" "+(n.l||[]).join(" "));return q.every(w=>t.includes(w))}).sort((a,b)=>(b.p-a.p)||(b.d-a.d));
+$("#ng").replaceChildren(...L.map(n=>{const e=E("div","nc"+(n.p?" pn":"")),h=E("b"),m=E("small");h.textContent=n.t;e.append(h);
+n.x.split("\n").forEach((ln,k)=>{const c=/^- \[( |x)\] (.*)$/i.exec(ln),d=E("div","nl");if(c){const l=E("label"),b=E("input");b.type="checkbox";b.checked=c[1]!==" ";l.onclick=ev=>ev.stopPropagation();b.onchange=()=>{const a=n.x.split("\n");a[k]="- ["+(b.checked?"x":" ")+"] "+c[2];n.x=a.join("\n");nlist()};l.append(b," "+c[2]);d.append(l)}else d.textContent=ln;e.append(d)});
+const tg=E("div","tg");(n.g||"").split(",").map(x=>x.trim()).filter(Boolean).forEach(x=>{const s=E("span");s.textContent="#"+x;tg.append(s)});(n.l||[]).forEach(x=>{const s=E("span","lk");s.textContent="🎒 "+x;s.onclick=ev=>{ev.stopPropagation();Q=x;$("#q").value=x;setTab(0)};tg.append(s)});e.append(tg);
+m.textContent=(n.p?"📌 ":"")+new Date(n.d).toLocaleDateString(S.lg==="en"?"en":"es",{day:"numeric",month:"short",year:"numeric"});if(n.c)e.style.background="hsl("+n.c+" 45% 50% / .35)";e.append(m);e.tabIndex=0;e.onkeydown=ev=>{if(ev.key==="Enter")nopen(n)};e.onclick=()=>nopen(n);return e}));save()}
+function nopen(n){ne=n;$("#et").value=n.t;$("#ex").value=n.x;$("#eg").value=n.g||"";$("#el").replaceChildren(new Option("🎒 Vincular objeto…",""),...[...new Set(S.it.map(i=>def(i.id).nombre))].map(x=>new Option(x,x)));$("#ec").replaceChildren(...NC.map(c=>{const b=E("button","sw");b.title="Color";b.style.background=c?"hsl("+c+" 45% 50%)":"var(--bt)";b.onclick=()=>{n.c=c;nlist()};return b}));$("#d6").showModal()}
 function dlist(){const ks=Object.keys(S.diary).filter(k=>k===dd||(S.diary[k]||"").trim());if(!ks.includes(dd))ks.push(dd);$("#dl").replaceChildren(...ks.sort().reverse().map(k=>{const b=E("button",k===dd?"on":""),t=(S.diary[k]||"").trim().slice(0,26);b.textContent=k+(t?" · "+t:" · vacío");b.onclick=()=>{dd=k;dload()};return b}))}
-function dload(){dlist();$("#dd").value=dd;$("#dh").textContent=new Date(dd+"T12:00").toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("#dx").value=S.diary[dd]||""}
+function dload(){dlist();$("#dd").value=dd;$("#dh").textContent=new Date(dd+"T12:00").toLocaleDateString(S.lg==="en"?"en":"es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("#dx").value=S.diary[dd]||""}
 function mark(){document.querySelectorAll(".it").forEach(e=>e.classList.toggle("hit",!!Q&&mt(e.dataset.n)))}
-function rotate(i){i.r^=1;if(i.at==="g"&&!fits(i.x,i.y,...dm(i),i.u)){i.r^=1;snd("err");toast("No cabe girado");return}snd("rot");draw()}
+function rotate(i,left){const[w,h]=dm(i);i.r^=1;const[nw,nh]=dm(i);let x=i.x,y=i.y;if(left){x+=w-nw;y+=h-nh}
+if(i.at==="g"&&!fits(x,y,nw,nh,i.u)){i.r^=1;snd("err");toast("No hay espacio para girar hacia "+(left?"la izquierda/arriba":"la derecha/abajo"));return}if(i.at==="g"){i.x=x;i.y=y}snd("rot");draw()}
 function put(i,k,f){if(!ok(i,k)){toast("Ese objeto no va en esa ranura");return 0}const o=S.it.find(x=>x.at===k&&x!==i);if(o){if(f.at!=="g")o.at=f.at;else{i.at=null;if(!auto(o)){Object.assign(i,f);return 0}}}i.at=k;snd("put");return 1}
 function use(n){const i=S.it.find(x=>x.at==="b"+n);if(!i)return;const d=def(i.id);snd("use");if(d.apilable){if(--i.q<1)S.it=S.it.filter(x=>x!==i);toast("Usas: "+d.nombre)}else toast("Empuñas: "+d.nombre);draw()}
 function sz(){if(!dr||!dr.mv)return;const[w,h]=dm(dr.i);dr.el.style.width=w*dr.c+"px";dr.el.style.height=h*dr.c+"px"}
@@ -121,11 +639,11 @@ let H=null,mx=0,my=0,lu=0,lt=0;
 function hd(){const o=$("#hd");if(o)o.remove();if(!H)return;const g=chip(H,0);g.id="hd";document.body.append(g);hmove()}
 function hmove(){const g=$("#hd");if(!g||!H)return;const c=cs()||32,[w,h]=dm(H),r=$("#grid").getBoundingClientRect(),p=$("#pv");Object.assign(g.style,{position:"fixed",pointerEvents:"none",zIndex:70,opacity:.85,width:w*c+"px",height:h*c+"px",left:mx-w*c/2+"px",top:my-h*c/2+"px"});
 if(!p)return;const x=Math.round((mx-r.left)/c-w/2),y=Math.round((my-r.top)/c-h/2),ins=r.width&&mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom;p.className="pv "+(fits(x,y,w,h,-1)?"ok":"no");p.style.cssText=ins?"display:block;left:"+x*c+"px;top:"+y*c+"px;width:"+w*c+"px;height:"+h*c+"px":"display:none"}
-function take(i){const n=i.q>1?Math.ceil(i.q/2):i.q;H={u:S.uid++,id:i.id,q:n,r:i.r,at:null};i.q-=n;if(i.q<1)S.it=S.it.filter(x=>x!==i);snd("pick");draw();hd()}
+function take(i){const n=i.q>1?Math.ceil(i.q/2):i.q;H={u:S.uid++,id:i.id,q:n,r:i.r,at:null,in:i.in};i.q-=n;if(i.q<1)S.it=S.it.filter(x=>x!==i);snd("pick");draw();hd()}
 function stash(){const m=def(H.id).max_pila||1;S.it.filter(x=>x.id===H.id&&x.at==="g"&&x.q<m).forEach(t=>{const n=Math.min(m-t.q,H.q);t.q+=n;H.q-=n});if(H.q>0){if(!auto(H)){toast("Sin espacio: coloca o tira el objeto");return}S.it.push(H)}H=null;hd();snd("put");draw()}
 function collect(i){const m=def(i.id).max_pila||1;if(m<2)return;S.it.filter(x=>x!==i&&x.id===i.id&&x.at==="g").forEach(o=>{const n=Math.min(m-i.q,o.q);i.q+=n;o.q-=n});S.it=S.it.filter(x=>x.q>0);snd("put");draw()}
 function hclick(e){const c=cs()||32,[w,h]=dm(H),r=$("#grid").getBoundingClientRect(),R=e.button===2,t=document.elementFromPoint(e.clientX,e.clientY),el=t&&t.closest("#grid .it"),m=def(H.id).max_pila||1,x=Math.round((e.clientX-r.left)/c-w/2),y=Math.round((e.clientY-r.top)/c-h/2),ins=r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-if(el){const o=S.it.find(i=>i.u==el.dataset.u);if(o&&o.id===H.id&&o.q<m){const n=Math.min(m-o.q,R?1:H.q);o.q+=n;H.q-=n;if(H.q<1)H=null;snd("put")}else snd("err")}
+if(el){const o=S.it.find(i=>i.u==el.dataset.u);if(o&&cap(o)&&o.id!==H.id){const n=inTo(o,H.id,R?1:H.q);if(n){H.q-=n;if(H.q<1)H=null;snd("put")}else{snd("err");toast("No cabe en el contenedor")}}else if(o&&o.id===H.id&&o.q<m){const n=Math.min(m-o.q,R?1:H.q);o.q+=n;H.q-=n;if(H.q<1)H=null;snd("put")}else snd("err")}
 else if(ins){if(fits(x,y,w,h,-1)){let n=H;if(R&&H.q>1){n={...H,u:S.uid++,q:1};H.q--}else H=null;n.at="g";n.x=x;n.y=y;S.it.push(n);snd("put")}else snd("err")}
 else{if(R&&H.q>1){H.q--;toast("Tiraste 1")}else{H=null;toast("Objeto tirado")}snd("pick")}
 draw();hd()}
@@ -135,44 +653,66 @@ function prev(){const r=$("#grid").getBoundingClientRect(),c=dr.c,[w,h]=dm(dr.i)
 document.querySelectorAll(".slot").forEach(s=>s.classList.remove("ov"));const s=document.elementFromPoint(dr.px,dr.py),sl=s&&s.closest(".slot");
 dr.out=!r.width||dr.px<r.left||dr.px>r.right||dr.py<r.top||dr.py>r.bottom;dr.el.style.opacity=(!sl&&dr.out&&dr.f.at==="g")?.4:1;
 if(sl){sl.classList.add("ov");p.style.display="none";dr.s=sl.dataset.s;return}
-dr.s=null;dr.gx=x;dr.gy=y;dr.ok=r.width&&fits(x,y,w,h,dr.i.u);const tg=s&&s.closest("#grid .it"),mo=tg&&S.it.find(o=>o.u==tg.dataset.u);dr.mg=mo&&mo!==dr.i&&mo.id===dr.i.id&&mo.q<(def(mo.id).max_pila||1)?mo:null;const near=x>-w&&y>-h&&x<P()[1]&&y<P()[2];const m=dr.mg,[mw,mh]=m?dm(m):[w,h],X=m?m.x:x,Y=m?m.y:y;p.className="pv "+(dr.ok||m?"ok":"no");p.style.cssText="display:"+(near||m?"block":"none")+";left:"+X*c+"px;top:"+Y*c+"px;width:"+mw*c+"px;height:"+mh*c+"px"}
-addEventListener("pointerdown",e=>{if(e.target.closest("dialog"))return;if(H){e.preventDefault();hclick(e);return}if(e.button===2){const q=e.target.closest("#grid .it"),o=q&&S.it.find(x=>x.u==q.dataset.u);if(o){e.preventDefault();take(o)}return}if(e.button)return;const ce=e.target.closest(".cr"),el=e.target.closest(".it");
+dr.s=null;dr.gx=x;dr.gy=y;dr.ok=r.width&&(dr.grp?dr.grp.every(m=>fits(m.x+x-dr.f.x,m.y+y-dr.f.y,...dm(m),MS)):fits(x,y,w,h,dr.i.u));const tg=s&&s.closest("#grid .it"),mo=tg&&S.it.find(o=>o.u==tg.dataset.u);dr.mg=mo&&mo!==dr.i&&mo.id===dr.i.id&&mo.q<(def(mo.id).max_pila||1)?mo:null;dr.cn=!dr.grp&&mo&&mo!==dr.i&&cap(mo)&&!cap(dr.i)?mo:null;if(dr.grp)dr.mg=null;const near=x>-w&&y>-h&&x<P()[1]&&y<P()[2];const m=dr.mg||dr.cn,[mw,mh]=m?dm(m):[w,h],X=m?m.x:x,Y=m?m.y:y;p.className="pv "+(dr.ok||m?"ok":"no");p.style.cssText="display:"+(near||m?"block":"none")+";left:"+X*c+"px;top:"+Y*c+"px;width:"+mw*c+"px;height:"+mh*c+"px"}
+addEventListener("pointerdown",e=>{if(e.target.closest("dialog"))return;if(H){e.preventDefault();hclick(e);return}if(e.button===2){const q=e.target.closest("#grid .it"),o=q&&S.it.find(x=>x.u==q.dataset.u);if(o){e.preventDefault();(cap(o)&&o.in&&o.in.length?takeOut:take)(o)}return}if(e.button||e.target.closest(".fv"))return;const ce=e.target.closest(".cr"),el=e.target.closest(".it");
 if(ce){const d=def(ce.dataset.id),i={u:S.uid++,id:d.id,q:1,r:0,at:null},x=chip(i,0);x.style.display="none";document.body.append(x);dr={i,el:x,ox:12,oy:12,x0:e.clientX,y0:e.clientY,mv:0,ct:1,f:{at:null,x:0,y:0,r:0}};return}
-if(!el)return;const i=S.it.find(x=>x.u==el.dataset.u);if(!i)return;if(lu===i.u&&Date.now()-lt<350){lu=0;collect(i);return}lu=i.u;lt=Date.now();const b=el.getBoundingClientRect();dr={sh:e.shiftKey,i,el,ox:e.clientX-b.left,oy:e.clientY-b.top,x0:e.clientX,y0:e.clientY,mv:0,f:{at:i.at,x:i.x,y:i.y,r:i.r}};sel=i.u});
+if(!el)return;const i=S.it.find(x=>x.u==el.dataset.u);if(!i)return;if(e.ctrlKey||e.metaKey){MS.has(i.u)?MS.delete(i.u):MS.add(i.u);draw();return}if(lu===i.u&&Date.now()-lt<350){lu=0;collect(i);return}lu=i.u;lt=Date.now();const b=el.getBoundingClientRect();dr={grp:MS.size>1&&MS.has(i.u)&&i.at==="g"?S.it.filter(m=>MS.has(m.u)&&m.at==="g"):null,sh:e.shiftKey,i,el,ox:e.clientX-b.left,oy:e.clientY-b.top,x0:e.clientX,y0:e.clientY,mv:0,f:{at:i.at,x:i.x,y:i.y,r:i.r}};sel=i.u});
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;if(H)hmove();if(!dr)return;if(!dr.mv){if(Math.hypot(e.clientX-dr.x0,e.clientY-dr.y0)<5)return;dr.mv=1;dr.c=cs()||32;snd("pick");const s=dr.el.style;s.display="";s.position="fixed";s.zIndex=60;s.pointerEvents="none";s.inset="auto";sz()}
-dr.el.style.left=e.clientX-dr.ox+"px";dr.el.style.top=e.clientY-dr.oy+"px";dr.px=e.clientX;dr.py=e.clientY;prev()});
+dr.el.style.left=e.clientX-dr.ox+"px";dr.el.style.top=e.clientY-dr.oy+"px";dr.px=e.clientX;dr.py=e.clientY;if(dr.grp)dr.grp.forEach(m=>{if(m!==dr.i){const g=document.querySelector('#grid .it[data-u="'+m.u+'"]');if(g)Object.assign(g.style,{transform:"translate("+(e.clientX-dr.x0)+"px,"+(e.clientY-dr.y0)+"px)",zIndex:60,pointerEvents:"none",opacity:.85})}});prev()});
 addEventListener("pointercancel",()=>{if(dr){if(dr.ct)dr.el.remove();dr=null;draw()}});
 addEventListener("pointerup",()=>{if(!dr)return;const d=dr,i=d.i;dr=null;
 if(!d.mv){if(d.ct){d.el.remove();add(def(i.id))}else if(d.sh){(d.f.at==="g"?ACT.belt:ACT.inv)(i)}else{draw();if(d.f.at!=="g")pick(d.f.at)}return}
 skip=1;setTimeout(()=>skip=0,0);
+if(d.grp){if(d.ok&&!d.s){const dx=d.gx-d.f.x,dy=d.gy-d.f.y;d.grp.forEach(m=>{m.x+=dx;m.y+=dy});snd("put")}else if(d.out&&!d.s){const n=d.grp.length;S.it=S.it.filter(x=>!MS.has(x.u));MS.clear();snd("pick");toast(n+" objetos eliminados (Ctrl+Z para deshacer)")}else snd("err");draw();return}
 if(d.ct){d.el.remove();if(d.mg){mergeInto(i,d.mg);snd("put")}else if(d.s&&ok(i,d.s)&&!S.it.some(x=>x.at===d.s)){i.at=d.s;S.it.push(i);snd("put")}else if(d.ok){i.at="g";i.x=d.gx;i.y=d.gy;S.it.push(i);snd("put")}else snd("err");draw();return}
-if(d.s){if(!put(i,d.s,d.f)){Object.assign(i,d.f);snd("err")}}else if(d.mg){const n=mergeInto(i,d.mg);if(n){if(i.q<1)S.it=S.it.filter(x=>x!==i);else Object.assign(i,d.f);snd("put")}else{Object.assign(i,d.f);snd("err")}}else if(d.ok){i.at="g";i.x=d.gx;i.y=d.gy;snd("put")}
+if(d.s){if(!put(i,d.s,d.f)){Object.assign(i,d.f);snd("err")}}else if(d.cn){const n=inTo(d.cn,i.id,i.q);if(n){i.q-=n;if(i.q<1)S.it=S.it.filter(x=>x!==i);else Object.assign(i,d.f);snd("put")}else{Object.assign(i,d.f);snd("err");toast("No cabe en el contenedor")}}else if(d.mg){const n=mergeInto(i,d.mg);if(n){if(i.q<1)S.it=S.it.filter(x=>x!==i);else Object.assign(i,d.f);snd("put")}else{Object.assign(i,d.f);snd("err")}}else if(d.ok){i.at="g";i.x=d.gx;i.y=d.gy;snd("put")}
 else if(d.out&&d.f.at==="g"){S.it=S.it.filter(x=>x!==i);sel=0;snd("pick");toast("Objeto eliminado")}else{Object.assign(i,d.f);snd("err")}draw()});
 document.addEventListener("click",e=>{if(skip)return;const s=e.target.closest(".slot");if(s&&!e.target.closest("[data-a]"))pick(s.dataset.s)});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&H){stash();return}if(rb){e.preventDefault();S.keys[rb]=e.key.length>1?e.key:e.key.toLowerCase();rb=null;keys();save();return}
-if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.length>1?e.key:e.key.toLowerCase(),K=S.keys;
-if(k===K.rot){e.preventDefault();const i=dr?dr.i:S.it.find(x=>x.u===sel);if(!i)return;if(dr){i.r^=1;sz();prev()}else rotate(i)}
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(H){stash();return}if(MS.size){MS.clear();draw();return}}if(rb){e.preventDefault();S.keys[rb]=e.key.length>1?e.key:e.key.toLowerCase();rb=null;keys();save();return}
+if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(KB(e))return;const k=e.key.length>1?e.key:e.key.toLowerCase(),K=S.keys;
+if(k===K.rot){e.preventDefault();const i=dr?dr.i:S.it.find(x=>x.u===sel);if(!i)return;if(dr){i.r^=1;sz();prev()}else rotate(i,e.shiftKey)}
 else if(k===K.find){e.preventDefault();$("#q").focus()}else if(k===K.tab)setTab((tab+1)%3);else for(let n=1;n<=7;n++)if(k===K["u"+n])use(n-1)});
-const LB={rot:"Rotar",find:"Buscar",tab:"Cambiar pestaña"};for(let n=1;n<=7;n++)LB["u"+n]="Usar cinturón "+n;
+const LB={rot:"Girar a la derecha (con Mayús, a la izquierda)",find:"Buscar",tab:"Cambiar pestaña"};for(let n=1;n<=7;n++)LB["u"+n]="Usar cinturón "+n;
 function keys(){const l=$("#kl");l.innerHTML="";for(const a in LB){const b=E("button");b.dataset.a="k_"+a;b.innerHTML=LB[a]+": <kbd>"+(rb===a?"pulsa una tecla…":S.keys[a])+"</kbd>";l.append(b)}}
 function setTab(n){tab=n;[0,1,2].forEach(k=>{$("#s"+k).hidden=k!==n;$("#t"+k).classList.toggle("on",k===n)});if(n===2)nlist();draw()}
 function tryPack(k){const old=S.pack,bk=JSON.stringify(S.it);S.pack=k;const n=P()[3],mv=S.it.filter(i=>(i.at==="g"&&(i.x+dm(i)[0]>P()[1]||i.y+dm(i)[1]>P()[2]))||(i.at[0]==="b"&&+i.at.slice(1)>=n));mv.forEach(i=>i.at=null);
 if(mv.some(i=>!auto(i))){S.pack=old;S.it=JSON.parse(bk);snd("err");toast("No caben todos los objetos en esa mochila")}else snd("put");draw()}
-const ACT={tab0:()=>setTab(0),tab1:()=>setTab(1),tab2:()=>setTab(2),nnew:()=>{const n={id:S.uid++,t:"",x:"",c:0,p:0,d:Date.now()};S.nt.push(n);nopen(n)},
+const ACT={tab0:()=>setTab(0),tab1:()=>setTab(1),tab2:()=>setTab(2),un:()=>hist(1),re:()=>hist(0),pks:()=>$("#d7").showModal(),crs:()=>{S.cv={};theme();sinit();save()},
+msb:()=>{S.it.filter(i=>MS.has(i.u)&&i.at==="g").forEach(i=>{const k=slots().map(s=>s[0]).find(k=>k[0]==="b"&&!S.it.some(x=>x.at===k));if(k)i.at=k});MS.clear();snd("put");draw()},msd:()=>{S.it=S.it.filter(x=>!MS.has(x.u));MS.clear();snd("pick");draw()},msx:()=>{MS.clear();draw()},
+ncl:()=>{const t=$("#ex");t.value+=(t.value&&!t.value.endsWith("\n")?"\n":"")+"- [ ] ";ne.x=t.value;t.focus();nlist()},nul:()=>{ne.l=[];nlist()},
+shr:async()=>{const l=location.href.split("#")[0]+"#c="+await pack();$("#sl").value=l;$("#qr").innerHTML="";$("#sm").textContent="Enlace de "+l.length+" caracteres. Quien lo abra podrá cargar este inventario.";$("#d8").showModal()},
+scp:()=>{const t=$("#sl");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}toast("Enlace copiado")},
+sqr:()=>drawQR($("#sl").value,$("#qr")),qrc:async()=>{if(!S.cu.length){toast("Aún no tienes objetos personalizados");return}await drawQR("INV1:"+await enc(S.cu),$("#q3"))},qimg:()=>$("#qi").click(),qx:()=>qstop(),
+cam:async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Este navegador no permite usar la cámara aquí");return}try{qs=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){toast("No se pudo acceder a la cámara");return}const v=$("#qv");v.srcObject=qs;try{await v.play()}catch(e){}$("#dq").showModal();const lp=async()=>{if(!qs)return;if(v.videoWidth){const t=await decode(v,v.videoWidth,v.videoHeight);if(t){qstop();onScan(t);return}}setTimeout(lp,250)};lp()},
+shl:()=>{const o=SH;if(!o)return;S.pack=o.p;S.co=o.c||S.co;(o.u||[]).forEach(x=>{S.cu=S.cu.filter(y=>y.id!==x.id);S.cu.push(x)});S.it=o.i.map(([id,q,r,at,x,y,n])=>({u:S.uid++,id,q,r,at,x,y,in:n}));SH=null;history.replaceState(null,"",location.pathname+location.search);$("#d9").close();snd("put");draw()},
+nnew:()=>{const n={id:S.uid++,t:"",x:"",c:0,p:0,d:Date.now()};S.nt.push(n);nopen(n)},
 nadd:()=>{const t=$("#n1").value.trim(),x=$("#n2").value.trim();if(!t&&!x){toast("La nota está vacía");return}S.nt.push({id:S.uid++,t,x,c:0,p:0,d:Date.now()});$("#n1").value=$("#n2").value="";snd("put");nlist()},
-npin:()=>{ne.p^=1;save();nlist();toast(ne.p?"Nota fijada":"Nota sin fijar")},ndel:()=>{S.nt=S.nt.filter(x=>x!==ne);ne=null;$("#d6").close();snd("pick")},snd:()=>{S.mute^=1;draw()},th:()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"},
-set:()=>{keys();$("#d1").showModal()},cus:()=>$("#d2").showModal(),dat:()=>$("#d3").showModal(),cl:(x,b)=>b.closest("dialog").close(),pk:()=>$("#d5").showModal(),pe:()=>{const o=S.it.find(x=>x.at===ps);if(o&&!auto(o)){toast("Sin espacio en la mochila");return}$("#d4").close();snd("put");draw()},kreset:()=>{S.keys={...D.keys};keys();save()},
-cadd:()=>{const n=$("#cn").value.trim();if(!n){toast("Escribe un nombre");return}const s=+$("#cs").value;S.cu.push({id:"c_"+S.uid++,nombre:n,categoria:$("#cc").value,descripcion:$("#cx").value,dano:$("#cm").value,tipo_dano:$("#ct").value,costo_uso:$("#cu").value,tamano:{ancho:Math.max(1,+$("#cw").value),alto:Math.max(1,+$("#ch").value)},apilable:s>0,...(s>0?{max_pila:s}:{}),valor_po:+$("#cv").value,peso_original_kg:+$("#ck").value});$("#cn").value="";$("#d2").close();snd("put");toast("Añadido al catálogo");draw()},
+npin:()=>{ne.p^=1;save();nlist();toast(ne.p?"Nota fijada":"Nota sin fijar")},ndel:()=>{S.nt=S.nt.filter(x=>x!==ne);ne=null;$("#d6").close();snd("pick")},snd:()=>{S.mute^=1;vol();draw()},open:()=>{const o=S.it.find(x=>x.u===sel);if(o)copen(o)},lexp:()=>{$("#dt").value=JSON.stringify(EN,null,1);toast("Plantilla de idioma")},limp:()=>{try{const o=JSON.parse($("#dt").value);if(!o||typeof o!=="object"||Object.values(o).some(v=>typeof v!=="string"))throw 0;S.ld=o;S.lg="x";sinit();pkl();draw();toast("Idioma importado")}catch(e){toast("JSON no válido")}},th:()=>{const o=["oscuro","madera","claro"];S.th=o[(o.indexOf(S.th)+1)%3];S.cv={};theme();save()},
+set:()=>{keys();sinit();$("#d1").showModal()},cus:()=>$("#d2").showModal(),dat:()=>$("#d3").showModal(),cl:(x,b)=>b.closest("dialog").close(),pk:()=>$("#d5").showModal(),pe:()=>{const o=S.it.find(x=>x.at===ps);if(o&&!auto(o)){toast("Sin espacio en la mochila");return}$("#d4").close();snd("put");draw()},kreset:()=>{S.keys={...D.keys};keys();save()},
+cadd:()=>{const n=$("#cn").value.trim();if(!n){toast("Escribe un nombre");return}const s=+$("#cs").value;S.cu.push({id:"c_"+S.uid++,nombre:n,categoria:$("#cc").value,cap:+$("#cp").value||0,descripcion:$("#cx").value,dano:$("#cm").value,tipo_dano:$("#ct").value,costo_uso:$("#cu").value,tamano:{ancho:Math.max(1,+$("#cw").value),alto:Math.max(1,+$("#ch").value)},apilable:s>0,...(s>0?{max_pila:s}:{}),valor_po:+$("#cv").value,peso_original_kg:+$("#ck").value});$("#cn").value="";$("#d2").close();snd("put");toast("Añadido al catálogo");draw()},
 copy:()=>{const t=JSON.stringify({pack:S.pack,it:S.it,co:S.co,nt:S.nt,cu:S.cu,uid:S.uid});$("#dt").value=t;try{navigator.clipboard.writeText(t)}catch(e){}$("#dt").select()},
 load:()=>{try{const o=JSON.parse($("#dt").value);S={...S,...o};nlist();draw();toast("Personaje cargado")}catch(e){toast("JSON no válido")}},
-imp:()=>{try{let t=$("#dt").value.replace(/^\s*\/\/.*$/gm,"");t=t.slice(t.indexOf("{"),t.lastIndexOf("}")+1);const a=JSON.parse("["+t+"]").filter(o=>o&&o.id&&o.tamano);a.forEach(o=>{S.cu=S.cu.filter(x=>x.id!==o.id);S.cu.push(o)});draw();toast(a.length+" objetos importados")}catch(e){toast("Catálogo no válido")}},
-split:i=>take(i),inc:i=>{if(i.q<(def(i.id).max_pila||1))i.q++;draw()},dec:i=>{if(--i.q<1){S.it=S.it.filter(x=>x!==i);sel=0}draw()},del:i=>{S.it=S.it.filter(x=>x!==i);sel=0;snd("pick");draw()},rot:i=>rotate(i),
+imp:()=>impCat($("#dt").value),split:i=>take(i),rotl:i=>rotate(i,1),inc:i=>{if(i.q<(def(i.id).max_pila||1))i.q++;draw()},dec:i=>{if(--i.q<1){S.it=S.it.filter(x=>x!==i);sel=0}draw()},del:i=>{S.it=S.it.filter(x=>x!==i);sel=0;snd("pick");draw()},rot:i=>rotate(i),
 belt:i=>{const k=slots().map(s=>s[0]).find(k=>k[0]==="b"&&!S.it.some(x=>x.at===k));if(!k){snd("err");toast("Cinturón lleno");return}i.at=k;snd("put");draw()},inv:i=>{const o=i.at;if(!auto(i)){i.at=o;snd("err");toast("Sin espacio")}else snd("put");draw()}};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a.startsWith("k_")){rb=a.slice(2);keys();return}if(a.startsWith("p_")){$("#d5").close();tryPack(+a.slice(2));return}const f=ACT[a];if(f)f(S.it.find(x=>x.u===sel)||b,b)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a.startsWith("k_")){rb=a.slice(2);keys();return}if(a.startsWith("pq_")){addPack(+a.slice(3));return}if(a.startsWith("p_")){$("#d5").close();tryPack(+a.slice(2));return}const f=ACT[a];if(f)f(S.it.find(x=>x.u===sel)||b,b)});
 document.addEventListener("input",e=>{if(e.target.classList.contains("cn")){S.co=[...document.querySelectorAll(".cn")].map(x=>Math.max(0,+x.value||0));snd("coin");save();$("#tv").textContent="≈ "+(S.co[0]*.01+S.co[1]*.1+S.co[2]+S.co[3]*10).toFixed(2)+" po"}});
-[["q","Resaltar objetos en la mochila"],["cq","Buscar en el catálogo"],["nq","Buscar en las notas"],["n1","Título de la nota"],["n2","Texto de la nota"],["et","Título de la nota"],["ex","Texto de la nota"],["dt","Datos en formato JSON"]].forEach(([i,t])=>$("#"+i).setAttribute("aria-label",t));$("#q").oninput=e=>{Q=e.target.value;draw()};$("#cq").oninput=e=>{CQ=e.target.value;draw()};$("#so").onchange=draw;
+[["q","Resaltar objetos en la mochila"],["cq","Buscar en el catálogo"],["nq","Buscar en las notas"],["n1","Título de la nota"],["n2","Texto de la nota"],["et","Título de la nota"],["ex","Texto de la nota"],["dt","Datos en formato JSON"],["eg","Etiquetas de la nota"]].forEach(([i,t])=>$("#"+i).setAttribute("aria-label",t));$("#q").oninput=e=>{Q=e.target.value;draw()};$("#cq").oninput=e=>{CQ=e.target.value;draw()};$("#so").onchange=draw;
 $("#pl").innerHTML=PK.map((p,k)=>'<button data-a="p_'+k+'"><b>Mochila '+p[0].toLowerCase()+'</b><br><small>'+p[1]+"×"+p[2]+" · "+p[1]*p[2]*.5+" kg · FUE mín. "+p[4]+" · "+p[3]+' ranuras de cinturón</small></button>').join("");
-$("#nq").oninput=nlist;$("#et").oninput=e=>{ne.t=e.target.value;nlist()};$("#ex").oninput=e=>{ne.x=e.target.value;nlist()};
+$("#nq").oninput=nlist;$("#dq").onclose=()=>{if(qs){qs.getTracks().forEach(t=>t.stop());qs=null}};
+$("#qi").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const b=await createImageBitmap(f),t=await decode(b,b.width,b.height);t?onScan(t):toast("No encontré ningún QR en la imagen")}catch(x){toast("No se pudo leer la imagen")}};
+theme();
+$("#st").onchange=e=>{S.th=e.target.value;S.cv={};theme();sinit();save()};
+[["c1","bg"],["c2","pn"],["c3","tx"],["c4","ac"]].forEach(([i,k])=>$("#"+i).oninput=e=>{S.cv[k]=e.target.value;theme();save()});
+$("#sv").oninput=e=>{S.vol=+e.target.value/100;if(S.mute&&S.vol>0)S.mute=0;vol();save()};
+$("#sg").onchange=e=>{S.lg=e.target.value;if(S.lg==="x"&&!S.ld){S.lg="es";e.target.value="es";toast("Importa primero un idioma en Datos")}pkl();draw();save()};
+$("#sc").onchange=e=>{if(!e.target.checked){const bk=JSON.stringify(S.it);let ok=1;S.it.slice().forEach(o=>{(o.in||[]).forEach(c=>{const t={u:S.uid++,id:c.id,q:c.q,r:0,at:null};if(auto(t))S.it.push(t);else ok=0});if(ok)o.in=[]});if(!ok){S.it=JSON.parse(bk);e.target.checked=true;toast("No cabe el contenido en la mochila: libera espacio");return}}S.cn=e.target.checked?1:0;draw()};
+$("#cf").onchange=draw;$("#fo").onchange=draw;{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){sm.call(this);tr(this)}}pkl();
+$("#sv").onchange=()=>snd("put");$("#sk").onchange=e=>{S.tk=e.target.checked?1:0;theme();draw()};
+$("#eg").oninput=e=>{ne.g=e.target.value;nlist()};$("#el").onchange=e=>{const v=e.target.value;if(v){ne.l=[...new Set([...(ne.l||[]),v])];nlist()}e.target.value=""};
+$("#pkl").replaceChildren(...PKS.map(([n,c,r],k)=>{const b=E("button"),s=E("small");b.dataset.a="pq_"+k;b.textContent=n+" · "+c+" po";s.textContent=r.split(",").map(x=>{const[i,q]=x.split(":");return(+q>1?q+" ":"")+def(i).nombre}).join(", ");b.append(document.createElement("br"),s);return b}));
+addEventListener("pointermove",showTip);addEventListener("pointerdown",hideTip);addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(".it");if(el&&el.dataset.u&&!dr)sel=+el.dataset.u});
+if(location.hash.startsWith("#c="))unpack(location.hash.slice(3)).then(o=>{SH=o;$("#d9").showModal()}).catch(()=>toast("Enlace no válido"));
+$("#et").oninput=e=>{ne.t=e.target.value;nlist()};$("#ex").oninput=e=>{ne.x=e.target.value;nlist()};
 $("#d6").onclose=()=>{if(ne&&!ne.t&&!ne.x)S.nt=S.nt.filter(x=>x!==ne);ne=null;nlist()};
 if(!S.dm){Object.keys(S.diary||{}).forEach(k=>{if((S.diary[k]||"").trim())S.nt.push({id:S.uid++,t:k,x:S.diary[k],c:0,p:0,d:new Date(k+"T12:00").getTime()||Date.now()})});S.dm=1;save()}
 
